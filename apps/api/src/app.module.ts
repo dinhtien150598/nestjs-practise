@@ -2,7 +2,7 @@ import { ClassSerializerInterceptor, Module, ValidationPipe } from '@nestjs/comm
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { AllExceptionsFilter } from '@app/common';
-import { BlogTypeOrmModule } from '@app/database';
+import { BlogTypeOrmModule, PrismaModule } from '@app/database';
 import { LoggerModule } from 'nestjs-pino';
 import {
   appConfig,
@@ -19,6 +19,7 @@ import { AppService } from './app.service.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { PostsModule } from './modules/posts/posts.module.js';
 import { CommentsModule } from './modules/comments/comments.module.js';
+import { ShopModule } from './modules/shop/shop.module.js';
 
 @Module({
   imports: [
@@ -84,11 +85,14 @@ import { CommentsModule } from './modules/comments/comments.module.js';
     }),
     // ---- database (blog domain, TypeORM) -------------------------------
     BlogTypeOrmModule,
+    // ---- database (shop domain, Prisma 7) — PrismaModule is global ------
+    PrismaModule,
 
     // ---- feature modules -----------------------------------------------
     UsersModule,
     PostsModule,
     CommentsModule,
+    ShopModule,
   ],
   controllers: [AppController],
   providers: [

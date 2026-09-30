@@ -1,0 +1,91 @@
+// Prisma 7 schema — shop (e-commerce) domain.
+//
+// Prisma 7 differences from older tutorials:
+// - generator is `prisma-client` (not `prisma-client-js`): emits TS sources
+//   into `output` (required) with `moduleFormat: "esm"` for this ESM repo.
+// - no `url` in the datasource block — connections come from prisma.config.ts.
+// - driver adapters are mandatory: see PrismaService (@prisma/adapter-pg).
+//
+// The shop domain lives in its OWN postgres schema ("shop") so TypeORM's
+// blog_* tables (public schema) and Prisma's migration history never see
+// each other's drift — `migrate dev` manages only the shop schema.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+  runtime      = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["shop"]
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  CANCELLED
+
+  @@schema("shop")
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  parentId  String?    @map("parent_id")
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children  Category[] @relation("CategoryTree")
+  products  Product[]
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("shop_categories")
+  @@schema("shop")
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  sku         String      @unique
+  priceCents  Int         @map("price_cents")
+  stock       Int         @default(0)
+  categoryId  String      @map("category_id")
+  category    Category    @relation(fields: [categoryId], references: [id])
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+  deletedAt   DateTime?   @map("deleted_at")
+
+  @@map("shop_products")
+  @@schema("shop")
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  userId     String      @map("user_id")
+  status     OrderStatus @default(PENDING)
+  totalCents Int         @map("total_cents")
+  items      OrderItem[]
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+
+  @@map("shop_orders")
+  @@schema("shop")
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String  @map("order_id")
+  productId      String  @map("product_id")
+  quantity       Int
+  unitPriceCents Int     @map("unit_price_cents")
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+  @@map("shop_order_items")
+  @@schema("shop")
+}

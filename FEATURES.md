@@ -51,13 +51,13 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P3 — Prisma 7 (shop domain)
 
-- [ ] `schema.prisma`: generator `prisma-client` ESM + output vào `libs/database/src/generated` (gitignore)
-- [ ] `prisma.config.ts` (Prisma 7 bắt buộc): datasource url từ env, seed script
-- [ ] `PrismaService extends PrismaClient` + **PrismaPg driver adapter** + onModuleInit/shutdown
-- [ ] Models: `Category` (self-relation), `Product`, `Order`, `OrderItem` — `@@map("shop_*")` chung DB với blog
-- [ ] `BasePrismaRepository<T>` + kế thừa `ProductRepository` / `OrderRepository`
-- [ ] Migrate + seed (5 categories, 25 products, 8 orders)
-- [ ] CRUD `/shop/products` + `/shop/orders` + unit spec PrismaService (mock client)
+- [x] `schema.prisma`: generator `prisma-client` ESM + output vào `libs/database/src/generated` (gitignore)
+- [x] `prisma.config.ts` (Prisma 7 bắt buộc): datasource url từ env, seed script
+- [x] `PrismaService extends PrismaClient` + **PrismaPg driver adapter** + onModuleInit/shutdown
+- [x] Models: `Category` (self-relation), `Product`, `Order`, `OrderItem` — `@@map("shop_*")` chung DB với blog
+- [x] `BasePrismaRepository<T>` + kế thừa `ProductRepository` / `OrderRepository`
+- [x] Migrate + seed (5 categories, 25 products, 8 orders)
+- [x] CRUD `/shop/products` + `/shop/orders` + unit spec PrismaService (mock client)
 
 ## P4 — Request pipeline showcase
 
