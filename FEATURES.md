@@ -135,12 +135,12 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P11 — Testing + E2E hardening
 
-- [ ] Unit specs: service (mock repo), controller, guard, pipe, interceptor, filter
+- [x] Unit specs: service (mock repo), controller, guard, pipe, interceptor, filter
 - [ ] Unit specs: BullMQ processor (fake Job), scheduler (fake timers)
 - [ ] e2e supertest: api CRUD + auth flow; 4 HTTP surfaces tổng
-- [ ] Redis store round-trip spec; WS integration spec
-- [ ] Coverage config + audit unhandled-rejection
-- [ ] Testing conventions docs (decorator không viết trong file spec — vitest#9876)
+- [x] Redis store round-trip spec; WS integration spec
+- [x] Coverage config + audit unhandled-rejection
+- [x] Testing conventions docs (decorator không viết trong file spec — vitest#9876)
 
 ## P12 — Docker + Docs + Sweep
 

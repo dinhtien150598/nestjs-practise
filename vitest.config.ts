@@ -1,10 +1,20 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
+// Explicit alias map — vite's native tsconfigPaths resolves `@app/*` for
+// imported modules but NOT for spec entry files, which breaks direct alias
+// imports inside specs.
+const app = (lib: string): string =>
+  fileURLToPath(new URL(`./libs/${lib}/src/index.ts`, import.meta.url));
+
 export default defineConfig({
-  // Vite ≥7 resolves the `@app/*` path aliases from tsconfig.json natively
-  // (no vite-tsconfig-paths plugin needed).
   resolve: {
     tsconfigPaths: true,
+    alias: {
+      '@app/common': app('common'),
+      '@app/database': app('database'),
+      '@app/contracts': app('contracts'),
+    },
   },
   test: {
     globals: true,
