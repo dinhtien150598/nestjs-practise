@@ -19,7 +19,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
-import { PageDto, PageOptionsDto, ZodValidationPipe, CurrentUser } from '@app/common';
+import { PageDto, PageOptionsDto, StandardSchemaValidationPipe, CurrentUser } from '@app/common';
 import { z } from 'zod';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
@@ -40,7 +40,7 @@ export class UsersController {
   @ApiOkResponse({ type: UserResponseDto })
   async findPage(
     @Query() pageOptions: PageOptionsDto,
-    @Query(new ZodValidationPipe(searchSchema)) _filters: unknown,
+    @Query(new StandardSchemaValidationPipe(searchSchema)) _filters: unknown,
   ): Promise<PageDto<UserResponseDto>> {
     const page = await this.usersService.findPage(pageOptions);
     return new PageDto(

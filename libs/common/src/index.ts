@@ -13,6 +13,12 @@ export * from './filters/all-exceptions.filter.js';
 // interceptors
 export * from './interceptors/transform.interceptor.js';
 export * from './interceptors/logging.interceptor.js';
+export * from './interceptors/timeout.interceptor.js';
+export * from './interceptors/error.interceptor.js';
+
+// middleware
+export * from './middleware/request-timer.middleware.js';
 
 // pipes
-export * from './pipes/zod-validation.pipe.js';
+export * from './pipes/standard-schema-validation.pipe.js';
+export * from './pipes/trim.pipe.js';

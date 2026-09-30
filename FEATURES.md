@@ -61,18 +61,18 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P4 — Request pipeline showcase
 
-- [ ] Middleware: functional + class + route-scoped + global (`AppLoggerMiddleware`)
-- [ ] Guards: global `JwtAuthGuard` whitelist `@Public()` (preview) + `RolesGuard` + throttle behind-proxy guard
-- [ ] Pipes: `ValidationPipe` (whitelist/transform) + custom pipe (TrimPipe) + `ParseArrayPipe`
-- [ ] **Standard Schema (Nest 12)**: `@Body({ schema })`, `@Param({ schema })` với zod — module `zod-demo`
+- [x] Middleware: functional + class + route-scoped + global (`AppLoggerMiddleware`)
+- [x] Guards: global `JwtAuthGuard` whitelist `@Public()` (preview) + `RolesGuard` + throttle behind-proxy guard
+- [x] Pipes: `ValidationPipe` (whitelist/transform) + custom pipe (TrimPipe) + `ParseArrayPipe`
+- [x] **Standard Schema (Nest 12)**: `@Body({ schema })`, `@Param({ schema })` với zod — module `zod-demo`
 - [x] Exception filters: `HttpExceptionFilter` + `AllExceptionsFilter` global với `errorCode`
-- [ ] Interceptors: Transform + Logging + Timeout + Error interceptor (thứ tự thực thi)
-- [ ] Custom decorators: `createParamDecorator` (@CurrentUser), `applyDecorators` (compose @ApiPaginated+@HttpCode), `Reflector.createDecorator` (@Public)
-- [ ] `@SetMetadata` + `Reflector.get` (roles metadata)
-- [ ] Serialization: `ClassSerializerInterceptor` + `@Expose`/`@Exclude`/`@Transform`
-- [ ] Cookies (cookie-parser) + session (express-session) demo endpoints
-- [ ] `@nestjs/throttler`: global limit + per-route override (`Throttle`)
-- [ ] `@nestjs/cache-manager` + **Keyv Redis store** (`KeyvCacheableMemory` + `createKeyv`) — TTL ms + `CacheInterceptor` + `@CacheKey`/`@CacheTTL` + custom `trackBy` + unit test round-trip Redis
+- [x] Interceptors: Transform + Logging + Timeout + Error interceptor (thứ tự thực thi)
+- [x] Custom decorators: `createParamDecorator` (@CurrentUser), `applyDecorators` (compose @ApiPaginated+@HttpCode), `Reflector.createDecorator` (@Public)
+- [x] `@SetMetadata` + `Reflector.get` (roles metadata)
+- [x] Serialization: `ClassSerializerInterceptor` + `@Expose`/`@Exclude`/`@Transform`
+- [x] Cookies (cookie-parser) + session (express-session) demo endpoints
+- [x] `@nestjs/throttler`: global limit + per-route override (`Throttle`)
+- [x] `@nestjs/cache-manager` + **Keyv Redis store** (`KeyvCacheableMemory` + `createKeyv`) — TTL ms + `CacheInterceptor` + `@CacheKey`/`@CacheTTL` + custom `trackBy` + unit test round-trip Redis
 
 ## P5 — Auth
 

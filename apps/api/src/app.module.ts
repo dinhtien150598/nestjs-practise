@@ -1,8 +1,22 @@
-import { ClassSerializerInterceptor, Module, ValidationPipe } from '@nestjs/common';
+import {
+  ClassSerializerInterceptor,
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+  ValidationPipe,
+} from '@nestjs/common';
+import { CacheModule } from '@nestjs/cache-manager';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
-import { AllExceptionsFilter } from '@app/common';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { AllExceptionsFilter, requestTimerMiddleware } from '@app/common';
 import { BlogTypeOrmModule, PrismaModule } from '@app/database';
+import { createKeyv } from '@keyv/redis';
+import cookieParser from 'cookie-parser';
+import { Keyv } from 'keyv';
+import { KeyvCacheableMemory } from 'cacheable';
+import session from 'express-session';
 import { LoggerModule } from 'nestjs-pino';
 import {
   appConfig,
@@ -20,6 +34,12 @@ import { UsersModule } from './modules/users/users.module.js';
 import { PostsModule } from './modules/posts/posts.module.js';
 import { CommentsModule } from './modules/comments/comments.module.js';
 import { ShopModule } from './modules/shop/shop.module.js';
+import { PipelineModule } from './modules/pipeline/pipeline.module.js';
+import { ZodDemoModule } from './modules/zod-demo/zod-demo.module.js';
+import { ClassTimingMiddleware } from './modules/pipeline/class-timing.middleware.js';
+import { PipelineController } from './modules/pipeline/pipeline.controller.js';
+
+const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
 
 @Module({
   imports: [
@@ -83,6 +103,37 @@ import { ShopModule } from './modules/shop/shop.module.js';
         };
       },
     }),
+
+    // ---- caching (cache-manager v7 over Keyv) ---------------------------
+    // First store is the L1 in-memory LRU; `createKeyv` layers Redis behind
+    // it. TTLs are milliseconds; misses return `undefined`.
+    CacheModule.registerAsync({
+      isGlobal: true,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => {
+        const redis = config.get('redis', { infer: true });
+        return {
+          stores: [
+            new Keyv({ store: new KeyvCacheableMemory({ ttl: 60_000, lruSize: 500 }) }),
+            createKeyv(redis?.url),
+          ],
+        };
+      },
+    }),
+
+    // ---- rate limiting ---------------------------------------------------
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        throttlers: [
+          {
+            ttl: Number(config.get('THROTTLE_TTL', 60_000)),
+            limit: Number(config.get('THROTTLE_LIMIT', 60)),
+          },
+        ],
+      }),
+    }),
+
     // ---- database (blog domain, TypeORM) -------------------------------
     BlogTypeOrmModule,
     // ---- database (shop domain, Prisma 7) — PrismaModule is global ------
@@ -93,6 +144,8 @@ import { ShopModule } from './modules/shop/shop.module.js';
     PostsModule,
     CommentsModule,
     ShopModule,
+    PipelineModule,
+    ZodDemoModule,
   ],
   controllers: [AppController],
   providers: [
@@ -101,6 +154,7 @@ import { ShopModule } from './modules/shop/shop.module.js';
     // those bypass DI and cannot inject).
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: APP_INTERCEPTOR, useClass: ClassSerializerInterceptor },
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({
@@ -110,4 +164,26 @@ import { ShopModule } from './modules/shop/shop.module.js';
     },
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  /**
+   * Middleware registration — runs before guards in the request lifecycle.
+   * Order of `.apply` chains matters within a `forRoutes` group.
+   */
+  configure(consumer: MiddlewareConsumer): void {
+    // cookie-parser must run before anything reads `req.cookies`.
+    consumer
+      .apply(cookieParser(), session({
+        // Dev demo only — MemoryStore leaks and is single-instance; swap for
+        // connect-redis when this pattern graduates beyond a demo.
+        secret: 'nestjs-practise-session-demo',
+        resave: false,
+        saveUninitialized: false,
+        cookie: { httpOnly: true },
+      }))
+      .forRoutes(ALL_ROUTES);
+
+    consumer.apply(requestTimerMiddleware).forRoutes(ALL_ROUTES);
+    // Class middleware scoped to one controller's routes.
+    consumer.apply(ClassTimingMiddleware).forRoutes(PipelineController);
+  }
+}
