@@ -19,7 +19,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { instanceToPlain, plainToInstance } from 'class-transformer';
-import { PageDto, PageOptionsDto, StandardSchemaValidationPipe, CurrentUser } from '@app/common';
+import { CurrentUser, IsPublic, PageDto, PageOptionsDto, Roles, StandardSchemaValidationPipe } from '@app/common';
 import { z } from 'zod';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
@@ -36,6 +36,7 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
+  @IsPublic()
   @ApiOperation({ summary: 'Paged user list (offset pagination + search)' })
   @ApiOkResponse({ type: UserResponseDto })
   async findPage(
@@ -52,6 +53,7 @@ export class UsersController {
   }
 
   @Get(':id')
+  @IsPublic()
   @ApiOperation({ summary: 'Fetch one user (typed 404 when missing)' })
   @ApiOkResponse({ type: UserResponseDto })
   async findOne(
@@ -66,6 +68,7 @@ export class UsersController {
   }
 
   @Post()
+  @IsPublic() // open registration
   @ApiOperation({ summary: 'Create user (argon2 hash via service)' })
   @ApiCreatedResponse({ type: UserResponseDto })
   async create(@Body() dto: CreateUserDto): Promise<UserResponseDto> {
@@ -74,7 +77,8 @@ export class UsersController {
   }
 
   @Patch(':id')
-  @ApiOperation({ summary: 'Update user (partial, mapped-types DTO)' })
+  @Roles(['admin'])
+  @ApiOperation({ summary: 'Update user (admin only)' })
   @ApiOkResponse({ type: UserResponseDto })
   async update(
     @Param('id', ParseUUIDPipe) id: string,
@@ -85,6 +89,7 @@ export class UsersController {
   }
 
   @Delete(':id')
+  @Roles(['admin'])
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Soft delete (deleted_at set, row kept)' })
   @ApiNoContentResponse()

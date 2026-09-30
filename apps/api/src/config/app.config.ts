@@ -11,6 +11,13 @@ export const appConfig = registerAs('app', () => ({
   port: Number(process.env.API_PORT ?? 3000),
   version: '0.1.0',
   isProduction: process.env.NODE_ENV === 'production',
+  /**
+   * Feature flags consumed by FeatureFlagGuard — flip without a deploy.
+   */
+  features: {
+    orderCreation: true,
+    betaApi: false,
+  },
 }));
 
 export type AppConfig = typeof appConfig;

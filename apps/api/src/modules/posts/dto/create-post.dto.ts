@@ -31,10 +31,14 @@ export class CreatePostDto {
   @IsOptional()
   status?: 'draft' | 'published' | 'archived';
 
-  /** Replaced by `@CurrentUser()` once authentication lands in P5. */
-  @ApiProperty({ format: 'uuid' })
+  /**
+   * Injected from the JWT (@CurrentUser) by the controller — clients never
+   * send it. Kept optional here so the service stays DTO-agnostic.
+   */
+  @ApiPropertyOptional({ format: 'uuid', readOnly: true })
   @IsUUID()
-  authorId!: string;
+  @IsOptional()
+  authorId?: string;
 
   @ApiPropertyOptional({ type: [String], description: 'Tags created on the fly' })
   @IsArray()

@@ -15,7 +15,7 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { ErrorInterceptor, LoggingInterceptor, TimeoutInterceptor, TransformInterceptor, TrimPipe } from '@app/common';
+import { ErrorInterceptor, IsPublic, LoggingInterceptor, TimeoutInterceptor, TransformInterceptor, TrimPipe } from '@app/common';
 import { applyDecorators } from '@nestjs/common';
 import type { Response } from 'express';
 import { AudienceInterceptor } from './audience.interceptor.js';
@@ -40,6 +40,7 @@ const SlowRoute = (ms: number) =>
   );
 
 @ApiTags('pipeline')
+@IsPublic() // demo surface stays open without tokens
 @Controller({ path: 'pipeline' })
 export class PipelineController {
   @Get('metadata')

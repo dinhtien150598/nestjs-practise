@@ -76,15 +76,15 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P5 — Auth
 
-- [ ] argon2 hash/verify (`PasswordService`)
-- [ ] Passport local strategy (`/auth/login`)
+- [x] argon2 hash/verify (`PasswordService`)
+- [x] Passport local strategy (`/auth/login`)
 - [x] Passport JWT strategy + access token (JwtModule registerAsync)
-- [ ] Refresh token rotation (jti trong Redis) + logout/revoke
-- [ ] `RolesGuard` + `@Roles('admin')` + permission matrix demo
-- [ ] Feature-flag guard đọc từ config
-- [ ] Throttle riêng cho login route
-- [ ] Swagger bearer auth integration
-- [ ] e2e auth flow: login → refresh → logout, 401/403 paths
+- [x] Refresh token rotation (jti trong Redis) + logout/revoke
+- [x] `RolesGuard` + `@Roles('admin')` + permission matrix demo
+- [x] Feature-flag guard đọc từ config
+- [x] Throttle riêng cho login route
+- [x] Swagger bearer auth integration
+- [x] e2e auth flow: login → refresh → logout, 401/403 paths
 
 ## P6 — OpenAPI + Health + Uploads + HTTP + Shutdown
 

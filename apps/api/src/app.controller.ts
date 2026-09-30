@@ -10,10 +10,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import {
-  LoggingInterceptor,
-  TransformInterceptor,
-} from '@app/common';
+import { IsPublic, LoggingInterceptor, TransformInterceptor } from '@app/common';
 import { AppService } from './app.service.js';
 
 /**
@@ -23,6 +20,7 @@ import { AppService } from './app.service.js';
  *   both HttpExceptions (with Nest 12 `errorCode`) and unknown throws.
  */
 @ApiTags('app')
+@IsPublic() // whole controller is public infrastructure
 @Controller()
 export class AppController {
   constructor(

@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsUUID, MaxLength, MinLength } from 'class-validator';
+import { IsString, MaxLength, MinLength } from 'class-validator';
 
 export class CreateCommentDto {
   @ApiProperty({ minLength: 2, maxLength: 2000 })
@@ -8,8 +8,5 @@ export class CreateCommentDto {
   @MaxLength(2000)
   body!: string;
 
-  /** Replaced by `@CurrentUser()` once authentication lands in P5. */
-  @ApiProperty({ format: 'uuid' })
-  @IsUUID()
-  authorId!: string;
+  // authorId is injected from the JWT — clients send only `body`.
 }

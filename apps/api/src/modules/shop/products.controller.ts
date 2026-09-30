@@ -16,7 +16,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import { PageOptionsDto } from '@app/common';
+import { IsPublic, PageOptionsDto } from '@app/common';
 import type { Product } from '@app/database';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { ProductsService } from './products.service.js';
@@ -27,6 +27,7 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Get()
+  @IsPublic()
   @ApiOperation({ summary: 'Paged products (categoryId filter, search)' })
   @ApiOkResponse({ description: 'Products with category' })
   findPage(
@@ -37,6 +38,7 @@ export class ProductsController {
   }
 
   @Get(':sku')
+  @IsPublic()
   @ApiOperation({ summary: 'Product by SKU with category' })
   findBySku(@Param('sku') sku: string): Promise<Product> {
     return this.productsService.findBySku(sku);

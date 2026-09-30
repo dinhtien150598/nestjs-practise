@@ -19,8 +19,8 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import { PageDto, PageOptionsDto } from '@app/common';
-import type { PostEntity, PostStatus } from '@app/database';
+import { CurrentUser, IsPublic, PageDto, PageOptionsDto } from '@app/common';
+import type { PostEntity, PostStatus, UserEntity } from '@app/database';
 import { CreatePostDto } from './dto/create-post.dto.js';
 import { UpdatePostDto } from './dto/update-post.dto.js';
 import { PostsService } from './posts.service.js';
@@ -31,6 +31,7 @@ export class PostsController {
   constructor(private readonly postsService: PostsService) {}
 
   @Get()
+  @IsPublic()
   @ApiOperation({ summary: 'Paged posts (filter: status, authorId; search by title)' })
   @ApiOkResponse({ description: 'Posts with author + tags' })
   findPage(
@@ -47,6 +48,7 @@ export class PostsController {
   }
 
   @Get(':slug')
+  @IsPublic()
   @ApiOperation({ summary: 'Post by slug with author + tags' })
   @ApiOkResponse({ description: 'Post detail' })
   async findBySlug(@Param('slug') slug: string): Promise<PostEntity> {
@@ -58,8 +60,11 @@ export class PostsController {
   @Post()
   @ApiOperation({ summary: 'Create post (cascade-creates tags)' })
   @ApiCreatedResponse({ description: 'Created post' })
-  create(@Body() dto: CreatePostDto): Promise<PostEntity> {
-    return this.postsService.create(dto);
+  create(
+    @Body() dto: CreatePostDto,
+    @CurrentUser() author: UserEntity,
+  ): Promise<PostEntity> {
+    return this.postsService.create(dto, author.id);
   }
 
   @Patch(':id')

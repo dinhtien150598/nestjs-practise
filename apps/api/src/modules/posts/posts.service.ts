@@ -25,14 +25,14 @@ export class PostsService {
     return this.postsRepository.findBySlug(slug);
   }
 
-  async create(dto: CreatePostDto): Promise<PostEntity> {
+  async create(dto: CreatePostDto, authorId: string): Promise<PostEntity> {
     const post = this.postsRepository.create({
       title: dto.title,
       slug: dto.slug ?? slugify(dto.title),
       content: dto.content,
       status: (dto.status as PostStatus | undefined) ?? PostStatus.DRAFT,
       publishedAt: dto.status === 'published' ? new Date() : null,
-      author: { id: dto.authorId } as PostEntity['author'],
+      author: { id: authorId } as PostEntity['author'],
       tags:
         dto.tagNames?.map((name) => ({ name }) as PostEntity['tags'][number]) ??
         [],

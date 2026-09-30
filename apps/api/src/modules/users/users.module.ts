@@ -16,6 +16,10 @@ import { UsersService } from './users.service.js';
       useClass: UserRepository,
     },
   ],
-  exports: [UsersService],
+  exports: [
+    UsersService,
+    // Re-export so importing modules (auth) can inject the custom repository.
+    { provide: getRepositoryToken(UserEntity), useClass: UserRepository },
+  ],
 })
 export class UsersModule {}

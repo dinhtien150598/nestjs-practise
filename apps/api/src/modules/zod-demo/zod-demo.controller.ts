@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post, Query, SerializeOptions, UseInterceptors } from '@nestjs/common';
 import { StandardSchemaSerializerInterceptor } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { StandardSchemaValidationPipe } from '@app/common';
+import { IsPublic, StandardSchemaValidationPipe } from '@app/common';
 import { z } from 'zod';
 import { createGadgetSchema, gadgetResponseSchema, type CreateGadget, type GadgetResponse } from './zod-schemas.js';
 
@@ -16,6 +16,7 @@ import { createGadgetSchema, gadgetResponseSchema, type CreateGadget, type Gadge
  *    gap with the same interface.
  */
 @ApiTags('zod-demo')
+@IsPublic()
 @Controller({ path: 'zod' })
 export class ZodDemoController {
   @Post('gadgets')
