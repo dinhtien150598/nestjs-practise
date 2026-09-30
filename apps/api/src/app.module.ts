@@ -1,7 +1,8 @@
-import { Module, ValidationPipe } from '@nestjs/common';
+import { ClassSerializerInterceptor, Module, ValidationPipe } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_FILTER, APP_PIPE } from '@nestjs/core';
+import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { AllExceptionsFilter } from '@app/common';
+import { BlogTypeOrmModule } from '@app/database';
 import { LoggerModule } from 'nestjs-pino';
 import {
   appConfig,
@@ -15,6 +16,9 @@ import {
 } from './config/index.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { UsersModule } from './modules/users/users.module.js';
+import { PostsModule } from './modules/posts/posts.module.js';
+import { CommentsModule } from './modules/comments/comments.module.js';
 
 @Module({
   imports: [
@@ -78,6 +82,13 @@ import { AppService } from './app.service.js';
         };
       },
     }),
+    // ---- database (blog domain, TypeORM) -------------------------------
+    BlogTypeOrmModule,
+
+    // ---- feature modules -----------------------------------------------
+    UsersModule,
+    PostsModule,
+    CommentsModule,
   ],
   controllers: [AppController],
   providers: [
@@ -85,6 +96,7 @@ import { AppService } from './app.service.js';
     // DI-friendly global registrations (vs `app.useGlobalX()` in main.ts —
     // those bypass DI and cannot inject).
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
+    { provide: APP_INTERCEPTOR, useClass: ClassSerializerInterceptor },
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({

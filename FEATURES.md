@@ -37,17 +37,17 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P2 — TypeORM 1.x (blog domain)
 
-- [ ] `BlogModule`: `TypeOrmModule.forRootAsync` qua ConfigService + naming strategy snake_case (bảng `blog_*`)
-- [ ] Entities: `UserEntity`, `PostEntity` (slug, status enum, publishedAt), `CommentEntity`, `TagEntity` (M-N `post_tags`), `RefreshTokenEntity` — relations object syntax
-- [ ] `BaseEntity` (id uuid, createdAt, updatedAt, deletedAt) + soft-delete convention
-- [ ] `BaseRepository<T> extends Repository<T>`: `findPage`, `findOneStrict`, `exists`, `softDeleteById`, `withTransaction`, where-builder strip `undefined`
-- [ ] Kế thừa: `UserRepository` / `PostRepository` extends BaseRepository (findByEmail, search…) — đăng ký `getRepositoryToken`
-- [ ] Pagination offset (`PageDto`) + demo cursor-based
-- [ ] Migrations: `blog.data-source.ts` (ESM) + generate/run/revert scripts
-- [ ] Subscribers: audit log khi insert/update
-- [ ] Transactions: demo `transaction()` + QueryRunner
-- [ ] Seed demo data (faker, idempotent): 3 users, 10 posts, 40 comments, 6 tags
-- [ ] CRUD `/blog/posts` + `/blog/users` với e2e smoke
+- [x] `BlogModule`: `TypeOrmModule.forRootAsync` qua ConfigService + naming strategy snake_case (bảng `blog_*`)
+- [x] Entities: `UserEntity`, `PostEntity` (slug, status enum, publishedAt), `CommentEntity`, `TagEntity` (M-N `post_tags`), `RefreshTokenEntity` — relations object syntax
+- [x] `BaseEntity` (id uuid, createdAt, updatedAt, deletedAt) + soft-delete convention
+- [x] `BaseRepository<T> extends Repository<T>`: `findPage`, `findOneStrict`, `exists`, `softDeleteById`, `withTransaction`, where-builder strip `undefined`
+- [x] Kế thừa: `UserRepository` / `PostRepository` extends BaseRepository (findByEmail, search…) — đăng ký `getRepositoryToken`
+- [x] Pagination offset (`PageDto`) + demo cursor-based
+- [x] Migrations: `blog.data-source.ts` (ESM) + generate/run/revert scripts
+- [x] Subscribers: audit log khi insert/update
+- [x] Transactions: demo `transaction()` + QueryRunner
+- [x] Seed demo data (faker, idempotent): 3 users, 10 posts, 40 comments, 6 tags
+- [x] CRUD `/blog/posts` + `/blog/users` với e2e smoke
 
 ## P3 — Prisma 7 (shop domain)
 

@@ -1,7 +1,7 @@
 {
   "name": "nestjs-practise",
   "version": "0.1.0",
-  "description": "NestJS 12 learning reference monorepo \u2014 every framework feature, production-grade setup, zero warnings",
+  "description": "NestJS 12 learning reference monorepo — every framework feature, production-grade setup, zero warnings",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
@@ -27,6 +27,10 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down",
+    "db:migrate:blog": "typeorm-ts-node-esm -d libs/database/src/blog/blog.data-source.ts migration:run",
+    "db:migrate:blog:revert": "typeorm-ts-node-esm -d libs/database/src/blog/blog.data-source.ts migration:revert",
+    "db:migrate:blog:generate": "typeorm-ts-node-esm migration:generate -d libs/database/src/blog/blog.data-source.ts",
+    "db:seed:blog": "tsx --tsconfig libs/database/tsconfig.json libs/database/src/blog/blog.seed.ts",
     "docs:index": "node scripts/build-docs-index.mjs"
   },
   "dependencies": {
@@ -114,6 +118,7 @@
     "prisma": "8.0.0-rc.19",
     "source-map-support": "^0.5.21",
     "supertest": "^7.0.0",
+    "ts-node": "^10.9.2",
     "tsconfig-paths-webpack-plugin": "^4.2.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.2",
