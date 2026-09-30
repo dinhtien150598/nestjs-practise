@@ -88,12 +88,12 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P6 — OpenAPI + Health + Uploads + HTTP + Shutdown
 
-- [ ] Swagger per app: `DocumentBuilder`, bearer scheme, tags — `@ApiProperty` tường minh trên mọi DTO (CLI plugin không chạy với rspack)
-- [ ] Terminus API mới (Nest 12): `HealthIndicatorService.check().attempt().withTimeout()` — custom indicators: TypeORM/Prisma/Redis/ping
-- [ ] Multer: memory + disk storage, file filter, size limit, `FileInterceptor`
-- [ ] Streaming download + static `/uploads` serving
-- [ ] `@nestjs/axios`: HttpModule typed, timeout + retry interceptor, demo module gọi external API
-- [ ] `enableShutdownHooks()` + Express graceful drain ở mọi HTTP apps
+- [x] Swagger per app: `DocumentBuilder`, bearer scheme, tags — `@ApiProperty` tường minh trên mọi DTO (CLI plugin không chạy với rspack)
+- [x] Terminus API mới (Nest 12): `HealthIndicatorService.check().attempt().withTimeout()` — custom indicators: TypeORM/Prisma/Redis/ping
+- [x] Multer: memory + disk storage, file filter, size limit, `FileInterceptor`
+- [x] Streaming download + static `/uploads` serving
+- [x] `@nestjs/axios`: HttpModule typed, timeout + retry interceptor, demo module gọi external API
+- [x] `enableShutdownHooks()` + Express graceful drain ở mọi HTTP apps
 - [ ] `@nestjs/observe`: `ObserveInstrument` (experimental)
 
 ## P7 — GraphQL (code-first)

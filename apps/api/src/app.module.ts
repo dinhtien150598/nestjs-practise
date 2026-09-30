@@ -37,6 +37,9 @@ import { ShopModule } from './modules/shop/shop.module.js';
 import { PipelineModule } from './modules/pipeline/pipeline.module.js';
 import { ZodDemoModule } from './modules/zod-demo/zod-demo.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { HealthModule } from './modules/health/health.module.js';
+import { MediaModule } from './modules/media/media.module.js';
+import { HttpDemoModule } from './modules/http-demo/http-demo.module.js';
 import { ClassTimingMiddleware } from './modules/pipeline/class-timing.middleware.js';
 import { PipelineController } from './modules/pipeline/pipeline.controller.js';
 
@@ -148,6 +151,9 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
     PipelineModule,
     ZodDemoModule,
     AuthModule,
+    HealthModule,
+    MediaModule,
+    HttpDemoModule,
   ],
   controllers: [AppController],
   providers: [
