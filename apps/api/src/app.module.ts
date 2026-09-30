@@ -10,6 +10,7 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { BullModule } from '@nestjs/bullmq';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AllExceptionsFilter, requestTimerMiddleware } from '@app/common';
 import { BlogTypeOrmModule, PrismaModule } from '@app/database';
@@ -42,6 +43,7 @@ import { HealthModule } from './modules/health/health.module.js';
 import { MediaModule } from './modules/media/media.module.js';
 import { HttpDemoModule } from './modules/http-demo/http-demo.module.js';
 import { BlogGraphqlModule } from './modules/graphql/graphql.module.js';
+import { MicroModule } from './micro/micro.module.js';
 import { ClassTimingMiddleware } from './modules/pipeline/class-timing.middleware.js';
 import { AppThrottlerGuard } from './setup/app-throttler.guard.js';
 import { PipelineController } from './modules/pipeline/pipeline.controller.js';
@@ -128,6 +130,14 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
       },
     }),
 
+    // ---- queues (producer side: email jobs consumed by the worker) ------
+    BullModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        connection: { url: config.get<string>('REDIS_URL') ?? 'redis://localhost:6379' },
+      }),
+    }),
+
     // ---- rate limiting ---------------------------------------------------
     ThrottlerModule.forRootAsync({
       inject: [ConfigService],
@@ -165,6 +175,7 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
     MediaModule,
     HttpDemoModule,
     BlogGraphqlModule,
+    MicroModule,
   ],
   controllers: [AppController],
   providers: [

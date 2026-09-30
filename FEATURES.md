@@ -113,25 +113,25 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P9 — Microservices topology
 
-- [ ] api **hybrid app**: `connectMicroservice` TCP (4001) + NATS + gRPC (4002)
-- [ ] gRPC: `.proto` assets + proto-loader config + `GrpcExceptionFilter` (Nest 12) + `grpcurl` smoke
-- [ ] notification-service: RabbitMQ microservice bootstrap (`@MessagePattern` + `@EventPattern`)
-- [ ] api: ClientProxy RMQ (send/emit) + timeout/error handling pattern
-- [ ] Kafka (kafkajs + Redpanda): worker emit → notification consumer group + **RegExp patterns** (Nest 12)
-- [ ] WebSocket: Socket.IO gateway + **Redis adapter** (multi-instance) + rooms + JWT handshake auth
-- [ ] SSE: `@Sse` endpoint (RxJS) cùng event stream
-- [ ] gateway BFF: REST proxy qua NATS `ClientProxy`
+- [x] api **hybrid app**: `connectMicroservice` TCP (4001) + NATS + gRPC (4002)
+- [x] gRPC: `.proto` assets + proto-loader config + `GrpcExceptionFilter` (Nest 12) + `grpcurl` smoke
+- [x] notification-service: RabbitMQ microservice bootstrap (`@MessagePattern` + `@EventPattern`)
+- [x] api: ClientProxy RMQ (send/emit) + timeout/error handling pattern
+- [x] Kafka (kafkajs + Redpanda): worker emit → notification consumer group + **RegExp patterns** (Nest 12)
+- [x] WebSocket: Socket.IO gateway + **Redis adapter** (multi-instance) + rooms + JWT handshake auth
+- [x] SSE: `@Sse` endpoint (RxJS) cùng event stream
+- [x] gateway BFF: REST proxy qua NATS `ClientProxy`
 - [ ] Integration spec: emit event → WS client nhận
 
 ## P10 — Worker (queues + schedules)
 
-- [ ] `@nestjs/bullmq`: queue registration + `WorkerHost` processors (email → mailpit, image stub)
-- [ ] Job options: attempts, backoff, delay, priority + FlowProducer parent/child
-- [ ] Queue events listener (`@OnWorkerEvent`)
-- [ ] api: `@nestjs/bullmq` producer (enqueue email khi post published)
-- [ ] `@nestjs/schedule`: `@Cron` + `@Interval` + `@Timeout` + dynamic `SchedulerRegistry` (thêm/xoá job qua controller)
-- [ ] `@nestjs/event-emitter`: emit + `@OnEvent` + wildcard
-- [ ] Graceful worker shutdown (drain queues trong `onApplicationShutdown`)
+- [x] `@nestjs/bullmq`: queue registration + `WorkerHost` processors (email → mailpit, image stub)
+- [x] Job options: attempts, backoff, delay, priority + FlowProducer parent/child
+- [x] Queue events listener (`@OnWorkerEvent`)
+- [x] api: `@nestjs/bullmq` producer (enqueue email khi post published)
+- [x] `@nestjs/schedule`: `@Cron` + `@Interval` + `@Timeout` + dynamic `SchedulerRegistry` (thêm/xoá job qua controller)
+- [x] `@nestjs/event-emitter`: emit + `@OnEvent` + wildcard
+- [x] Graceful worker shutdown (drain queues trong `onApplicationShutdown`)
 
 ## P11 — Testing + E2E hardening
 

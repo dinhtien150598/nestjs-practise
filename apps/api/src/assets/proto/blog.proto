@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package blog;
+
+// Copied into dist/apps/api/assets/proto at build time (nest-cli assets) —
+// bootstrap resolves it with import.meta.dirname.
+service BlogService {
+  rpc FindPost (FindPostRequest) returns (FindPostResponse);
+  rpc GetAppInfo (AppInfoRequest) returns (AppInfoResponse);
+}
+
+message FindPostRequest {
+  string slug = 1;
+}
+
+message FindPostResponse {
+  string id = 1;
+  string title = 2;
+  string slug = 3;
+  string content = 4;
+  string status = 5;
+  string authorDisplayName = 6;
+  repeated string tags = 7;
+}
+
+message AppInfoRequest {}
+
+message AppInfoResponse {
+  string name = 1;
+  string env = 2;
+  string version = 3;
+}
