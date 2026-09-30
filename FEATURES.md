@@ -98,11 +98,11 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P7 — GraphQL (code-first)
 
-- [ ] `@nestjs/graphql` 14 + Apollo 5 + graphql 17, GraphiQL (dev)
-- [ ] ObjectType/InputType từ blog entities, resolvers posts/comments + `@Args` validation
-- [ ] DataLoader request-scoped (fix N+1 author/comments)
-- [ ] Subscriptions `graphql-ws` (postCreated)
-- [ ] Auth context + guard trên GraphQL
+- [x] `@nestjs/graphql` 14 + Apollo 5 + graphql 17, GraphiQL (dev)
+- [x] ObjectType/InputType từ blog entities, resolvers posts/comments + `@Args` validation
+- [x] DataLoader request-scoped (fix N+1 author/comments)
+- [x] Subscriptions `graphql-ws` (postCreated)
+- [x] Auth context + guard trên GraphQL
 
 ## P8 — CQRS + Events
 

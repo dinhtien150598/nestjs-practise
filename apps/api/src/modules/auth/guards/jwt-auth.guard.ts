@@ -1,7 +1,9 @@
 import { ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { GqlExecutionContext } from '@nestjs/graphql';
 import { AuthGuard } from '@nestjs/passport';
 import { IsPublic } from '@app/common';
+import type { Request } from 'express';
 
 /**
  * Global authentication gate, registered via APP_GUARD (see auth.module).
@@ -15,7 +17,8 @@ import { IsPublic } from '@app/common';
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {
   constructor(private readonly reflector: Reflector) {
-    super();
+    // session:false = stateless JWT: passport skips session bookkeeping.
+    super({ session: false });
   }
 
   canActivate(context: ExecutionContext) {
@@ -24,5 +27,17 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       this.reflector.get(IsPublic, context.getClass());
     if (isPublic) return true;
     return super.canActivate(context);
+  }
+
+  /**
+   * Under Apollo, `switchToHttp().getRequest()` is undefined — passport's
+   * authenticate middleware needs the real express request (from the GraphQL
+   * context) to attach req.logIn/user.
+   */
+  getRequest(context: ExecutionContext): Request {
+    if (context.getType<'graphql'>() === 'graphql') {
+      return GqlExecutionContext.create(context).getContext().req as Request;
+    }
+    return context.switchToHttp().getRequest<Request>();
   }
 }

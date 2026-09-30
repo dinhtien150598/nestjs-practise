@@ -15,6 +15,10 @@ import type { Request, Response } from 'express';
  * globally registered AllExceptionsFilter is the LAST line of defence — route
  * filters first, then this one.
  *
+ * GraphQL note: global filters run for resolvers too, but the GraphQL context
+ * has no HTTP request/response — rethrow there and let Apollo format the
+ * error (the `extensions.code` path).
+ *
  * Nest 12 adds `errorCode` to `HttpExceptionOptions`
  * (`new BadRequestException('msg', { errorCode: 'ERR_X' })`) — machine-readable
  * error codes surface in the response body and are normalised here for
@@ -25,6 +29,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
   private readonly logger = new Logger(AllExceptionsFilter.name);
 
   catch(exception: unknown, host: ArgumentsHost): void {
+    if (host.getType<'graphql' | 'http'>() === 'graphql') {
+      // Apollo Server turns the thrown value into a GraphQL error with
+      // extensions.code — mutating an HTTP response here is impossible.
+      throw exception;
+    }
+
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
     const request = ctx.getRequest<Request>();

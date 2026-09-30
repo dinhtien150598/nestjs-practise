@@ -12,7 +12,7 @@ export class CommentRepository extends BaseRepository<CommentEntity> {
   /** Soft-deleted comments are filtered automatically (DeleteDateColumn). */
   findRecentByPost(postId: string, limit = 10): Promise<CommentEntity[]> {
     return this.find({
-      where: { postId },
+      where: { post: { id: postId } },
       relations: { author: true },
       order: { createdAt: 'DESC' },
       take: limit,

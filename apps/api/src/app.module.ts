@@ -9,7 +9,7 @@ import {
 import { CacheModule } from '@nestjs/cache-manager';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { AllExceptionsFilter, requestTimerMiddleware } from '@app/common';
 import { BlogTypeOrmModule, PrismaModule } from '@app/database';
 import { createKeyv } from '@keyv/redis';
@@ -40,7 +40,9 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { MediaModule } from './modules/media/media.module.js';
 import { HttpDemoModule } from './modules/http-demo/http-demo.module.js';
+import { BlogGraphqlModule } from './modules/graphql/graphql.module.js';
 import { ClassTimingMiddleware } from './modules/pipeline/class-timing.middleware.js';
+import { AppThrottlerGuard } from './setup/app-throttler.guard.js';
 import { PipelineController } from './modules/pipeline/pipeline.controller.js';
 
 const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
@@ -154,6 +156,7 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
     HealthModule,
     MediaModule,
     HttpDemoModule,
+    BlogGraphqlModule,
   ],
   controllers: [AppController],
   providers: [
@@ -162,7 +165,8 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
     // those bypass DI and cannot inject).
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: APP_INTERCEPTOR, useClass: ClassSerializerInterceptor },
-    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    // GraphQL-aware throttling (stock guard assumes HTTP context)
+    { provide: APP_GUARD, useClass: AppThrottlerGuard },
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({

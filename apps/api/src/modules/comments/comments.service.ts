@@ -18,7 +18,9 @@ export class CommentsService {
   ): Promise<PageDto<CommentEntity>> {
     await this.ensurePostExists(postId);
     return this.commentsRepository.findPage(pageOptions, {
-      where: { postId },
+      // TypeORM 1.x: `@RelationId` props are virtual — filter through the
+      // relation itself (object syntax).
+      where: { post: { id: postId } },
       relations: { author: true },
       order: { createdAt: 'DESC' },
     });

@@ -80,12 +80,17 @@ describe('Auth (e2e)', () => {
       .send({ email: 'writer@nest.local', password: 'Password123!' })
       .expect(200);
 
-    const users = await request(server())
-      .get('/users?pageSize=50')
-      .expect(200);
-    const target = (users.body.items as { id: string; email: string }[]).find(
-      (item) => item.email === 'reader@nest.local',
-    )!.id;
+    // The test creates its own victim so repeated runs stay idempotent
+    // (deletes are soft — a previously-deleted user can't be found again).
+    const victim = await request(server())
+      .post('/users')
+      .send({
+        email: `rbac-${Date.now()}@nest.local`,
+        password: 'Password123!',
+        displayName: 'RBAC Target',
+      })
+      .expect(201);
+    const target = victim.body.id as string;
 
     await request(server())
       .delete(`/users/${target}`)

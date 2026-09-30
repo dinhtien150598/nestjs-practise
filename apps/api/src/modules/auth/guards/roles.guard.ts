@@ -5,6 +5,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { GqlExecutionContext } from '@nestjs/graphql';
 import { Roles, type AuthenticatedUser } from '@app/common';
 import type { Request } from 'express';
 
@@ -24,8 +25,7 @@ export class RolesGuard implements CanActivate {
       this.reflector.get(Roles, context.getClass());
     if (!required || required.length === 0) return true;
 
-    const request = context.switchToHttp().getRequest<Request & { user?: AuthenticatedUser }>();
-    const user = request.user;
+    const user = this.getRequest(context).user;
     if (!user) return false; // unauthenticated — should not happen after JwtAuthGuard
 
     const allowed = required.some((role) => user.roles.includes(role));
@@ -35,5 +35,13 @@ export class RolesGuard implements CanActivate {
       );
     }
     return true;
+  }
+
+  /** Same GraphQL caveat as JwtAuthGuard — switchToHttp is empty under Apollo. */
+  private getRequest(context: ExecutionContext): Request & { user?: AuthenticatedUser } {
+    if (context.getType<'graphql'>() === 'graphql') {
+      return GqlExecutionContext.create(context).getContext().req;
+    }
+    return context.switchToHttp().getRequest();
   }
 }

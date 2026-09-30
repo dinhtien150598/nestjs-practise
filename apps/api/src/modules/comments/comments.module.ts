@@ -12,5 +12,6 @@ import { CommentsService } from './comments.service.js';
     { provide: getRepositoryToken(CommentEntity), useClass: CommentRepository },
     { provide: getRepositoryToken(PostEntity), useClass: PostRepository },
   ],
+  exports: [CommentsService],
 })
 export class CommentsModule {}
