@@ -25,6 +25,7 @@ export class AppThrottlerGuard extends ThrottlerGuard {
       }>();
       return { req, res };
     }
-    return super.getRequestResponse(context);
+    // Base signature is loose (Record<string, any>) — narrow it for callers.
+    return super.getRequestResponse(context) as { req: Request; res: Response };
   }
 }

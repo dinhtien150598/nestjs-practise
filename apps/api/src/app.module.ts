@@ -10,6 +10,7 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AllExceptionsFilter, requestTimerMiddleware } from '@app/common';
 import { BlogTypeOrmModule, PrismaModule } from '@app/database';
 import { createKeyv } from '@keyv/redis';
@@ -138,6 +139,13 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
           },
         ],
       }),
+    }),
+
+    // ---- in-process events (bridged from CQRS EventBus; consumed in worker) --
+    EventEmitterModule.forRoot({
+      // Process events strictly in order per listener; wildcard matching on.
+      wildcard: true,
+      ignoreErrors: true,
     }),
 
     // ---- database (blog domain, TypeORM) -------------------------------

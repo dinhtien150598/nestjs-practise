@@ -106,10 +106,10 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P8 — CQRS + Events
 
-- [ ] `@nestjs/cqrs`: `CreatePostCommand` + handler, `GetPostQuery` + handler
-- [ ] EventBus + event handler (`PostCreatedEvent` từ contracts)
-- [ ] Saga: post published → schedule notification
-- [ ] Unit specs command/query handlers (in-memory fakes)
+- [x] `@nestjs/cqrs`: `CreatePostCommand` + handler, `GetPostQuery` + handler
+- [x] EventBus + event handler (`PostCreatedEvent` từ contracts)
+- [x] Saga: post published → schedule notification
+- [x] Unit specs command/query handlers (in-memory fakes)
 
 ## P9 — Microservices topology
 
