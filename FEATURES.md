@@ -25,15 +25,15 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 ## P1 — Contracts + Common + Config
 
-- [ ] `libs/contracts`: `MESSAGE_PATTERNS` + `EVENTS` constants, zod payload schemas, types dùng chung
-- [ ] `libs/common`: `AllExceptionsFilter` (dùng `errorCode` của HttpExceptionOptions — Nest 12) + catch-all filter
-- [ ] `libs/common`: `TransformInterceptor` (response envelope) + `LoggingInterceptor`
-- [ ] `libs/common`: `ZodValidationPipe` + ValidationPipe preset (class-validator)
-- [ ] `libs/common`: custom param decorator `@CurrentUser()` + `Reflector.createDecorator()` `@Public()`
-- [ ] `libs/common`: pagination DTOs (`PageOptionsDto`, `PageMetaDto`, `PageDto`)
-- [ ] `apps/api/config`: `registerAs` namespaced (app/database/redis/rabbitmq/nats/kafka/jwt) + typed `ConfigType`
-- [ ] `apps/api/config`: zod **Standard Schema** validation cho env, fail-fast khi thiếu biến
-- [ ] nestjs-pino: request logging, redact password, pino-pretty dev
+- [x] `libs/contracts`: `MESSAGE_PATTERNS` + `EVENTS` constants, zod payload schemas, types dùng chung
+- [x] `libs/common`: `AllExceptionsFilter` (dùng `errorCode` của HttpExceptionOptions — Nest 12) + catch-all filter
+- [x] `libs/common`: `TransformInterceptor` (response envelope) + `LoggingInterceptor`
+- [x] `libs/common`: `ZodValidationPipe` + ValidationPipe preset (class-validator)
+- [x] `libs/common`: custom param decorator `@CurrentUser()` + `Reflector.createDecorator()` `@Public()`
+- [x] `libs/common`: pagination DTOs (`PageOptionsDto`, `PageMetaDto`, `PageDto`)
+- [x] `apps/api/config`: `registerAs` namespaced (app/database/redis/rabbitmq/nats/kafka/jwt) + typed `ConfigType`
+- [x] `apps/api/config`: zod **Standard Schema** validation cho env, fail-fast khi thiếu biến
+- [x] nestjs-pino: request logging, redact password, pino-pretty dev
 
 ## P2 — TypeORM 1.x (blog domain)
 
@@ -65,7 +65,7 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 - [ ] Guards: global `JwtAuthGuard` whitelist `@Public()` (preview) + `RolesGuard` + throttle behind-proxy guard
 - [ ] Pipes: `ValidationPipe` (whitelist/transform) + custom pipe (TrimPipe) + `ParseArrayPipe`
 - [ ] **Standard Schema (Nest 12)**: `@Body({ schema })`, `@Param({ schema })` với zod — module `zod-demo`
-- [ ] Exception filters: `HttpExceptionFilter` + `AllExceptionsFilter` global với `errorCode`
+- [x] Exception filters: `HttpExceptionFilter` + `AllExceptionsFilter` global với `errorCode`
 - [ ] Interceptors: Transform + Logging + Timeout + Error interceptor (thứ tự thực thi)
 - [ ] Custom decorators: `createParamDecorator` (@CurrentUser), `applyDecorators` (compose @ApiPaginated+@HttpCode), `Reflector.createDecorator` (@Public)
 - [ ] `@SetMetadata` + `Reflector.get` (roles metadata)
@@ -78,7 +78,7 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 
 - [ ] argon2 hash/verify (`PasswordService`)
 - [ ] Passport local strategy (`/auth/login`)
-- [ ] Passport JWT strategy + access token (JwtModule registerAsync)
+- [x] Passport JWT strategy + access token (JwtModule registerAsync)
 - [ ] Refresh token rotation (jti trong Redis) + logout/revoke
 - [ ] `RolesGuard` + `@Roles('admin')` + permission matrix demo
 - [ ] Feature-flag guard đọc từ config
