@@ -121,7 +121,7 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 - [x] WebSocket: Socket.IO gateway + **Redis adapter** (multi-instance) + rooms + JWT handshake auth
 - [x] SSE: `@Sse` endpoint (RxJS) cùng event stream
 - [x] gateway BFF: REST proxy qua NATS `ClientProxy`
-- [ ] Integration spec: emit event → WS client nhận
+- [x] Integration spec: emit event → WS client nhận
 
 ## P10 — Worker (queues + schedules)
 
@@ -136,17 +136,17 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 ## P11 — Testing + E2E hardening
 
 - [x] Unit specs: service (mock repo), controller, guard, pipe, interceptor, filter
-- [ ] Unit specs: BullMQ processor (fake Job), scheduler (fake timers)
-- [ ] e2e supertest: api CRUD + auth flow; 4 HTTP surfaces tổng
+- [x] Unit specs: BullMQ processor (fake Job), scheduler (fake timers)
+- [x] e2e supertest: api CRUD + auth flow; 4 HTTP surfaces tổng
 - [x] Redis store round-trip spec; WS integration spec
 - [x] Coverage config + audit unhandled-rejection
 - [x] Testing conventions docs (decorator không viết trong file spec — vitest#9876)
 
 ## P12 — Docker + Docs + Sweep
 
-- [ ] `docker-compose.yml`: postgres 17 + redis 8 + rabbitmq 4 (management) + nats 2.14 + redpanda + mailpit — healthchecks, volumes, network
-- [ ] `docker/Dockerfile`: multi-stage (pnpm fetch → build → prod runtime, ESM)
-- [ ] `docs/` 27 file (1 file/thư viện, tiếng Việt, có file refs vào project)
-- [ ] README hoàn chỉnh: quickstart, bản đồ tính năng → file, kiến trúc
-- [ ] Audit zero-warning cuối: build/lint/type-check/test + boot logs sạch deprecation
+- [x] `docker-compose.yml`: postgres 17 + redis 8 + rabbitmq 4 (management) + nats 2.14 + redpanda + mailpit — healthchecks, volumes, network
+- [x] `docker/Dockerfile`: multi-stage (pnpm fetch → build → prod runtime, ESM)
+- [x] `docs/` 27 file (1 file/thư viện, tiếng Việt, có file refs vào project)
+- [x] README hoàn chỉnh: quickstart, bản đồ tính năng → file, kiến trúc
+- [x] Audit zero-warning cuối: build/lint/type-check/test + boot logs sạch deprecation
 - [ ] (Tuỳ chọn) compodoc
