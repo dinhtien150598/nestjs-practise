@@ -1,12 +1,20 @@
 import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
 
 /**
  * Prisma 7 moved CLI configuration (datasource url, migrations path, seed
  * command) out of schema.prisma into this file.
  *
  * Prisma 7 does NOT auto-load .env — the `dotenv/config` import above does.
+ *
+ * Why not Prisma's own `env('DATABASE_URL')`: it throws at config load, and
+ * this file is evaluated for EVERY CLI command — including `generate`, which
+ * never touches the database. A fresh checkout without .env (CI) must still
+ * generate the client, so fall back to the same local default the app's env
+ * schema uses; `migrate` against a real DB still comes from the env var.
  */
+const LOCAL_POSTGRES = 'postgresql://nest:nest@localhost:5432/nestpractise';
+
 export default defineConfig({
   schema: 'libs/database/prisma/schema.prisma',
   migrations: {
@@ -18,7 +26,7 @@ export default defineConfig({
     // (and records `_prisma_migrations` in) the `shop` schema only, so TypeORM's
     // public blog_* tables never trigger drift/resets. The runtime client
     // qualifies tables with the schema explicitly, so the adapter ignores it.
-    url: buildDatasourceUrl(env('DATABASE_URL')),
+    url: buildDatasourceUrl(process.env.DATABASE_URL ?? LOCAL_POSTGRES),
   },
 });
 
