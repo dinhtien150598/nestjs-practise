@@ -4,6 +4,7 @@ node_modules/
 # builds
 dist/
 coverage/
+documentation/
 *.tsbuildinfo
 
 # prisma generated client (regenerate with `pnpm db:generate`)

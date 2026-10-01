@@ -11,10 +11,17 @@ import { z } from 'zod';
  * `z.coerce` turns the string-only world of env vars into typed numbers.
  */
 export const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  NODE_ENV: z
+    .enum(['development', 'production', 'test'])
+    .default('development'),
 
   API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-  NOTIFICATION_HTTP_PORT: z.coerce.number().int().min(1).max(65535).default(3001),
+  NOTIFICATION_HTTP_PORT: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(65535)
+    .default(3001),
   GATEWAY_PORT: z.coerce.number().int().min(1).max(65535).default(3002),
   TCP_PORT: z.coerce.number().int().min(1).max(65535).default(4001),
   GRPC_PORT: z.coerce.number().int().min(1).max(65535).default(4002),
@@ -30,7 +37,10 @@ export const envSchema = z.object({
 
   JWT_ACCESS_SECRET: z.string().min(16).default('dev-access-secret-change-me'),
   JWT_ACCESS_EXPIRES: z.string().default('15m'),
-  JWT_REFRESH_SECRET: z.string().min(16).default('dev-refresh-secret-change-me'),
+  JWT_REFRESH_SECRET: z
+    .string()
+    .min(16)
+    .default('dev-refresh-secret-change-me'),
   JWT_REFRESH_EXPIRES: z.string().default('7d'),
 
   MAIL_HOST: z.string().default('localhost'),
@@ -41,6 +51,14 @@ export const envSchema = z.object({
     .default('info'),
   THROTTLE_TTL: z.coerce.number().int().min(1000).default(60_000),
   THROTTLE_LIMIT: z.coerce.number().int().min(1).default(60),
+
+  // ---- @nestjs/observe (optional agent credentials) -------------------
+  // Both keys together enable the agent (see observe/observe.setup.ts);
+  // absent entirely = instrumentation off, clean boot.
+  OBSERVE_APP_KEY: z.string().min(1).optional(),
+  OBSERVE_APP_SECRET: z.string().min(1).optional(),
+  OBSERVE_SERVICE_ID: z.string().min(1).optional(),
+  OBSERVE_ENDPOINT: z.url().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -49,7 +67,9 @@ export function validateEnv(config: Record<string, unknown>): Env {
   const result = envSchema.safeParse(config);
   if (!result.success) {
     const details = result.error.issues
-      .map((issue) => `  - ${issue.path.join('.') || '(root)'}: ${issue.message}`)
+      .map(
+        (issue) => `  - ${issue.path.join('.') || '(root)'}: ${issue.message}`,
+      )
       .join('\n');
     throw new Error(`Environment validation failed:\n${details}`);
   }

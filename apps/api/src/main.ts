@@ -9,10 +9,18 @@ import { join } from 'node:path';
 import { AppModule } from './app.module.js';
 import { UPLOAD_DIR } from './modules/media/media.service.js';
 import { setupSwagger } from './setup/swagger.js';
+import {
+  isObserveConfigured,
+  ObserveInstrument,
+} from './observe/observe.setup.js';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bufferLogs: true,
+    // The observe agent hooks bootstrap + the request lifecycle here. When
+    // the credentials are absent the spread adds nothing and the app boots
+    // exactly as before (see observe/observe.setup.ts).
+    ...(isObserveConfigured() ? { instrument: ObserveInstrument } : {}),
   });
 
   // pino replaces the default console logger (structured, request-scoped).
@@ -45,7 +53,10 @@ async function bootstrap(): Promise<void> {
   app.connectMicroservice<MicroserviceOptions>(
     {
       transport: Transport.NATS,
-      options: { servers: [nats?.url ?? 'nats://localhost:4222'], queue: nats?.queue ?? 'api' },
+      options: {
+        servers: [nats?.url ?? 'nats://localhost:4222'],
+        queue: nats?.queue ?? 'api',
+      },
     },
     { inheritAppConfig: true },
   );
@@ -56,7 +67,8 @@ async function bootstrap(): Promise<void> {
     join(import.meta.dirname, 'assets/proto/blog.proto'),
     join(import.meta.dirname, 'apps/api/src/assets/proto/blog.proto'),
   ];
-  const protoPath = protoCandidates.find((p) => existsSync(p)) ?? protoCandidates[0]!;
+  const protoPath =
+    protoCandidates.find((p) => existsSync(p)) ?? protoCandidates[0]!;
   app.connectMicroservice<MicroserviceOptions>(
     {
       transport: Transport.GRPC,
@@ -70,6 +82,9 @@ async function bootstrap(): Promise<void> {
   );
 
   setupSwagger(app);
+  if (isObserveConfigured()) {
+    new Logger('Bootstrap').log('observe agent enabled — telemetry streaming');
+  }
   await app.listen(config?.port ?? 3000);
   await app.startAllMicroservices();
   new Logger('Bootstrap').log(

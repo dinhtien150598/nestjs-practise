@@ -20,8 +20,8 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 - [x] `.env.example`, `.gitignore`, `pnpm-workspace.yaml` (`allowBuilds` cho argon2/prisma…)
 - [x] Git init + commit đầu
 - [x] `FEATURES.md` + README
-- [ ] (Tuỳ chọn) husky + lint-staged + commitlint
-- [ ] (Tuỳ chọn) GitHub Actions CI
+- [x] (Tuỳ chọn) husky + lint-staged + commitlint — pre-commit lint-staged (prettier+oxlint trên file staged), commit-msg ép Conventional Commits
+- [x] (Tuỳ chọn) GitHub Actions CI — job `gate` (lint/format/type-check/build/unit + redis service) + job `e2e` (compose → migrate → seed → e2e)
 
 ## P1 — Contracts + Common + Config
 
@@ -94,7 +94,7 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 - [x] Streaming download + static `/uploads` serving
 - [x] `@nestjs/axios`: HttpModule typed, timeout + retry interceptor, demo module gọi external API
 - [x] `enableShutdownHooks()` + Express graceful drain ở mọi HTTP apps
-- [ ] `@nestjs/observe`: `ObserveInstrument` (experimental)
+- [x] `@nestjs/observe`: `ObserveInstrument` (experimental) — `createObserveModule()` gate theo env (`OBSERVE_APP_KEY`/`SECRET`), tắt = boot sạch như cũ
 
 ## P7 — GraphQL (code-first)
 
@@ -149,4 +149,4 @@ Mỗi phase kết thúc bằng gate: `pnpm build && pnpm lint && pnpm type-check
 - [x] `docs/` 27 file (1 file/thư viện, tiếng Việt, có file refs vào project)
 - [x] README hoàn chỉnh: quickstart, bản đồ tính năng → file, kiến trúc
 - [x] Audit zero-warning cuối: build/lint/type-check/test + boot logs sạch deprecation
-- [ ] (Tuỳ chọn) compodoc
+- [x] (Tuỳ chọn) compodoc — `pnpm docs:compodoc` generate 4 apps → `documentation/` (gitignored)

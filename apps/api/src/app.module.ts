@@ -30,6 +30,7 @@ import {
   rabbitmqConfig,
   redisConfig,
 } from './config/index.js';
+import { observeModule } from './observe/observe.setup.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { UsersModule } from './modules/users/users.module.js';
@@ -49,6 +50,11 @@ import { AppThrottlerGuard } from './setup/app-throttler.guard.js';
 import { PipelineController } from './modules/pipeline/pipeline.controller.js';
 
 const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
+
+// Evaluated at module load (decorator time): `null` without OBSERVE_APP_KEY +
+// OBSERVE_APP_SECRET, so the imports array below is byte-identical to the
+// pre-observe app on a clean machine.
+const observe = observeModule();
 
 @Module({
   imports: [
@@ -106,7 +112,8 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
             },
             customProps: () => ({ context: 'HTTP' }),
             autoLogging: {
-              ignore: (req) => req.url !== undefined && req.url.includes('/health'),
+              ignore: (req) =>
+                req.url !== undefined && req.url.includes('/health'),
             },
           },
         };
@@ -123,7 +130,9 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
         const redis = config.get('redis', { infer: true });
         return {
           stores: [
-            new Keyv({ store: new KeyvCacheableMemory({ ttl: 60_000, lruSize: 500 }) }),
+            new Keyv({
+              store: new KeyvCacheableMemory({ ttl: 60_000, lruSize: 500 }),
+            }),
             createKeyv(redis?.url),
           ],
         };
@@ -134,7 +143,9 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
     BullModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        connection: { url: config.get<string>('REDIS_URL') ?? 'redis://localhost:6379' },
+        connection: {
+          url: config.get<string>('REDIS_URL') ?? 'redis://localhost:6379',
+        },
       }),
     }),
 
@@ -160,6 +171,8 @@ const ALL_ROUTES = { path: '{*splat}', method: RequestMethod.ALL } as const;
 
     // ---- database (blog domain, TypeORM) -------------------------------
     BlogTypeOrmModule,
+    // ---- observability agent (only when observe credentials are set) ----
+    ...(observe ? [observe] : []),
     // ---- database (shop domain, Prisma 7) — PrismaModule is global ------
     PrismaModule,
 
@@ -203,14 +216,17 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
     // cookie-parser must run before anything reads `req.cookies`.
     consumer
-      .apply(cookieParser(), session({
-        // Dev demo only — MemoryStore leaks and is single-instance; swap for
-        // connect-redis when this pattern graduates beyond a demo.
-        secret: 'nestjs-practise-session-demo',
-        resave: false,
-        saveUninitialized: false,
-        cookie: { httpOnly: true },
-      }))
+      .apply(
+        cookieParser(),
+        session({
+          // Dev demo only — MemoryStore leaks and is single-instance; swap for
+          // connect-redis when this pattern graduates beyond a demo.
+          secret: 'nestjs-practise-session-demo',
+          resave: false,
+          saveUninitialized: false,
+          cookie: { httpOnly: true },
+        }),
+      )
       .forRoutes(ALL_ROUTES);
 
     consumer.apply(requestTimerMiddleware).forRoutes(ALL_ROUTES);
