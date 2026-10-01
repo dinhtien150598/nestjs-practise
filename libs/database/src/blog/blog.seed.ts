@@ -15,7 +15,14 @@ import { SnakeNamingStrategy } from '../naming/snake-naming.strategy.js';
  * Passwords are real argon2 hashes — `admin@nest.local` / `Password123!`.
  */
 
-const TAG_NAMES = ['nestjs', 'typescript', 'database', 'testing', 'architecture', 'dx'];
+const TAG_NAMES = [
+  'nestjs',
+  'typescript',
+  'database',
+  'testing',
+  'architecture',
+  'dx',
+];
 const POST_COUNT = 10;
 const COMMENTS_PER_POST = 4;
 
@@ -32,9 +39,11 @@ async function seed(): Promise<void> {
   await dataSource.initialize();
 
   const queryRunner = dataSource.createQueryRunner();
-  // Deterministic restart: clear domain tables in FK-safe order.
+  // Deterministic restart: clear domain tables in FK-safe order. `blog_tags`
+  // is in the list too — without it a second run re-inserts the same tag
+  // names and dies on the unique index (learned the hard way in CI).
   await queryRunner.query(
-    'TRUNCATE TABLE blog_posts_tags, blog_comments, blog_posts, blog_users RESTART IDENTITY CASCADE',
+    'TRUNCATE TABLE blog_posts_tags, blog_comments, blog_posts, blog_users, blog_tags RESTART IDENTITY CASCADE',
   );
   await queryRunner.release();
 
@@ -66,9 +75,9 @@ async function seed(): Promise<void> {
     }),
   ]);
 
-  const tags = await dataSource.getRepository(TagEntity).save(
-    TAG_NAMES.map((name) => ({ name })),
-  );
+  const tags = await dataSource
+    .getRepository(TagEntity)
+    .save(TAG_NAMES.map((name) => ({ name })));
 
   const authors = [admin, ...writers];
   const usedSlugs = new Set<string>();
@@ -80,14 +89,22 @@ async function seed(): Promise<void> {
     while (usedSlugs.has(slug)) slug = `${slug}-${suffix++}`;
     usedSlugs.add(slug);
 
-    const status: PostStatus = i % 3 === 0 ? PostStatus.PUBLISHED : i % 3 === 1 ? PostStatus.DRAFT : PostStatus.ARCHIVED;
+    const status: PostStatus =
+      i % 3 === 0
+        ? PostStatus.PUBLISHED
+        : i % 3 === 1
+          ? PostStatus.DRAFT
+          : PostStatus.ARCHIVED;
     const post = await postsRepository.save(
       postsRepository.create({
         title,
         slug,
         content: faker.lorem.paragraphs(3),
         status,
-        publishedAt: status === PostStatus.PUBLISHED ? faker.date.recent({ days: 30 }) : null,
+        publishedAt:
+          status === PostStatus.PUBLISHED
+            ? faker.date.recent({ days: 30 })
+            : null,
         author: authors[i % authors.length]!,
         tags: faker.helpers.arrayElements(tags, { min: 1, max: 3 }),
       }),
