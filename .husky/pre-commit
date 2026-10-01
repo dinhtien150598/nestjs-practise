@@ -1,0 +1,4 @@
+# Runs on `git commit` before the commit is created.
+# lint-staged only touches the files in the index, so a WIP codebase never
+# blocks an unrelated commit.
+pnpm exec lint-staged

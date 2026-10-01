@@ -1,0 +1,96 @@
+name: CI
+
+# The FEATURES.md gate as a contract: every push/PR must pass
+# build · lint · type-check · unit tests — plus the e2e suite against the
+# real infra (same services as `pnpm infra:up` locally).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  # Cancel superseded runs on the same branch/PR.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: gate (build · lint · type-check · test)
+    runs-on: ubuntu-latest
+    services:
+      # The cache round-trip unit spec connects to this and only self-skips
+      # when unreachable — with the service here it always really runs.
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        # Version comes from the `packageManager` field in package.json.
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        # The generated client is gitignored — fresh checkouts need this
+        # before type-check/build.
+        run: pnpm db:generate
+
+      - name: Lint (oxlint type-aware)
+        run: pnpm lint
+
+      - name: Format check (prettier)
+        run: pnpm format:check
+
+      - name: Type-check
+        run: pnpm type-check
+
+      - name: Build (rspack, all apps)
+        run: pnpm build
+
+      - name: Unit tests
+        run: pnpm test
+
+  e2e:
+    name: e2e (compose infra)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
+      - name: Start infra (postgres · redis · rabbitmq · nats · redpanda · mailpit)
+        run: pnpm infra:up
+
+      - name: 'Migrate + seed (blog: TypeORM · shop: Prisma)'
+        run: |
+          pnpm db:migrate:blog
+          pnpm db:migrate:shop:deploy
+          pnpm db:seed:blog
+          pnpm db:seed:shop
+
+      - name: E2E tests
+        run: pnpm test:e2e

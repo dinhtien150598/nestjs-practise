@@ -1,0 +1,2 @@
+# $1 is the temp file holding the commit message; `--edit` validates it.
+pnpm exec commitlint --edit "$1"
