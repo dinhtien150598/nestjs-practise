@@ -1,4 +1,9 @@
-import { Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  Logger,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository, getRepositoryToken } from '@nestjs/typeorm';
@@ -24,7 +29,8 @@ interface RefreshPayload {
 }
 
 const REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1_000;
-const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
+const sha256 = (value: string): string =>
+  createHash('sha256').update(value).digest('hex');
 
 /**
  * JWT access/refresh flow with rotation:
@@ -66,24 +72,35 @@ export class AuthService {
     };
   }
 
-  async validateCredentials(email: string, password: string): Promise<UserEntity | null> {
+  async validateCredentials(
+    email: string,
+    password: string,
+  ): Promise<UserEntity | null> {
     const user = await this.usersRepository.findByEmail(email);
     if (!user) return null;
     const ok = await this.passwordService.verify(user.passwordHash, password);
     return ok ? user : null;
   }
 
-  async login(userId: string): Promise<{ accessToken: string; refreshToken: string }> {
+  async login(
+    userId: string,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     return this.issueTokenPair(userId);
   }
 
   /** Rotation: verify -> check jti liveness -> revoke old -> issue new pair. */
-  async rotate(refreshToken: string): Promise<{ accessToken: string; refreshToken: string }> {
+  async rotate(
+    refreshToken: string,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     const payload = await this.verifyRefreshToken(refreshToken);
 
-    const liveUserId = await this.cache.get<string>(this.refreshKey(payload.jti));
+    const liveUserId = await this.cache.get<string>(
+      this.refreshKey(payload.jti),
+    );
     if (liveUserId !== payload.sub) {
-      this.logger.warn(`refresh replay/revocation detected for user ${payload.sub}`);
+      this.logger.warn(
+        `refresh replay/revocation detected for user ${payload.sub}`,
+      );
       throw new UnauthorizedException('Refresh token revoked or rotated');
     }
 
@@ -100,12 +117,17 @@ export class AuthService {
     }
   }
 
-  private async verifyRefreshToken(refreshToken: string): Promise<RefreshPayload> {
+  private async verifyRefreshToken(
+    refreshToken: string,
+  ): Promise<RefreshPayload> {
     let payload: RefreshPayload;
     try {
-      payload = await this.jwtService.verifyAsync<RefreshPayload>(refreshToken, {
-        secret: this.jwtConfig.refreshSecret,
-      });
+      payload = await this.jwtService.verifyAsync<RefreshPayload>(
+        refreshToken,
+        {
+          secret: this.jwtConfig.refreshSecret,
+        },
+      );
     } catch {
       throw new UnauthorizedException('Invalid refresh token');
     }
@@ -115,7 +137,9 @@ export class AuthService {
     return payload;
   }
 
-  private async issueTokenPair(userId: string): Promise<{ accessToken: string; refreshToken: string }> {
+  private async issueTokenPair(
+    userId: string,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     const user = await this.usersRepository.findOneStrict({ id: userId });
 
     const accessToken = await this.jwtService.signAsync({
@@ -146,7 +170,10 @@ export class AuthService {
     return { accessToken, refreshToken };
   }
 
-  private async revoke(rawRefreshToken: string, payload: RefreshPayload): Promise<void> {
+  private async revoke(
+    rawRefreshToken: string,
+    payload: RefreshPayload,
+  ): Promise<void> {
     await this.cache.del(this.refreshKey(payload.jti));
     await this.refreshTokensRepository.update(
       { tokenHash: sha256(rawRefreshToken) },

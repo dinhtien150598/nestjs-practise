@@ -32,7 +32,9 @@ export class PostsController {
 
   @Get()
   @IsPublic()
-  @ApiOperation({ summary: 'Paged posts (filter: status, authorId; search by title)' })
+  @ApiOperation({
+    summary: 'Paged posts (filter: status, authorId; search by title)',
+  })
   @ApiOkResponse({ description: 'Posts with author + tags' })
   findPage(
     @Query() pageOptions: PageOptionsDto,

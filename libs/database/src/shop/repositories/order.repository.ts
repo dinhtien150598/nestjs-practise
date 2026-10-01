@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import type { Order, Prisma } from '../../generated/prisma/client.js';
-import { BasePrismaRepository, type PagedDelegate } from '../base-prisma.repository.js';
+import {
+  BasePrismaRepository,
+  type PagedDelegate,
+} from '../base-prisma.repository.js';
 import { PrismaService } from '../prisma.service.js';
 
 export interface CreateOrderInput {
@@ -9,13 +12,19 @@ export interface CreateOrderInput {
 }
 
 @Injectable()
-export class OrderRepository extends BasePrismaRepository<Order, Prisma.OrderWhereInput> {
+export class OrderRepository extends BasePrismaRepository<
+  Order,
+  Prisma.OrderWhereInput
+> {
   constructor(prisma: PrismaService) {
     super(prisma);
   }
 
   protected get delegate(): PagedDelegate<Order, Prisma.OrderWhereInput> {
-    return this.prisma.order as unknown as PagedDelegate<Order, Prisma.OrderWhereInput>;
+    return this.prisma.order as unknown as PagedDelegate<
+      Order,
+      Prisma.OrderWhereInput
+    >;
   }
 
   /**
@@ -25,8 +34,12 @@ export class OrderRepository extends BasePrismaRepository<Order, Prisma.OrderWhe
    */
   async createWithItems(input: CreateOrderInput): Promise<Order> {
     return this.withTransaction(async (tx) => {
-      const productIds = [...new Set(input.items.map((item) => item.productId))];
-      const products = await tx.product.findMany({ where: { id: { in: productIds } } });
+      const productIds = [
+        ...new Set(input.items.map((item) => item.productId)),
+      ];
+      const products = await tx.product.findMany({
+        where: { id: { in: productIds } },
+      });
       const byId = new Map(products.map((product) => [product.id, product]));
 
       const itemsData = input.items.map((item) => {

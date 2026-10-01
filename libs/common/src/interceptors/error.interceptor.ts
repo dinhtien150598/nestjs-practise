@@ -18,7 +18,9 @@ export class ErrorInterceptor implements NestInterceptor {
   private readonly logger = new Logger(ErrorInterceptor.name);
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
-    const request = context.switchToHttp().getRequest<{ method: string; url: string }>();
+    const request = context
+      .switchToHttp()
+      .getRequest<{ method: string; url: string }>();
     return next.handle().pipe(
       catchError((error: unknown) => {
         this.logger.error(

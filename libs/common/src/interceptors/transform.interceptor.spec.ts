@@ -13,7 +13,9 @@ describe('TransformInterceptor', () => {
     } as never;
     const handler = { handle: () => of({ hello: 'world' }) } as never;
 
-    const envelope = await lastValueFrom(interceptor.intercept(context, handler));
+    const envelope = await lastValueFrom(
+      interceptor.intercept(context, handler),
+    );
 
     expect(envelope.data).toEqual({ hello: 'world' });
     expect(envelope.meta.path).toBe('/demo');

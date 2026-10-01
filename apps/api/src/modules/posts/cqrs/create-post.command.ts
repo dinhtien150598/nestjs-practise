@@ -16,7 +16,10 @@ export class CreatePostCommand {
 
 @Injectable()
 @CommandHandler(CreatePostCommand)
-export class CreatePostHandler implements ICommandHandler<CreatePostCommand, PostEntity> {
+export class CreatePostHandler implements ICommandHandler<
+  CreatePostCommand,
+  PostEntity
+> {
   private readonly logger = new Logger(CreatePostHandler.name);
 
   constructor(

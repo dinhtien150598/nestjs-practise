@@ -59,7 +59,9 @@ export class NotificationsGateway
     let user: AuthenticatedUser | null = null;
     if (token) {
       try {
-        const claims = await this.jwtService.verifyAsync<Record<string, unknown>>(token, {
+        const claims = await this.jwtService.verifyAsync<
+          Record<string, unknown>
+        >(token, {
           secret:
             this.configService.get<string>('JWT_ACCESS_SECRET') ??
             'dev-access-secret-change-me',
@@ -75,7 +77,9 @@ export class NotificationsGateway
     }
     (client as Socket & ClientState).user = user;
     await client.join(user ? `user:${user.id}` : 'guests');
-    this.logger.log(`client ${client.id} connected (${user ? user.email : 'guest'})`);
+    this.logger.log(
+      `client ${client.id} connected (${user ? user.email : 'guest'})`,
+    );
   }
 
   handleDisconnect(client: Socket): void {

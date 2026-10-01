@@ -1,9 +1,5 @@
 import { NotFoundException } from '@nestjs/common';
-import {
-  PageDto,
-  PageMetaDto,
-  type PageOptionsDto,
-} from '@app/common';
+import { PageDto, PageMetaDto, type PageOptionsDto } from '@app/common';
 import {
   FindManyOptions,
   FindOneOptions,
@@ -28,10 +24,7 @@ import {
  * exists.
  */
 export class BaseRepository<T extends ObjectLiteral> extends Repository<T> {
-  constructor(
-    entity: new () => T,
-    dataSource: DataSource,
-  ) {
+  constructor(entity: new () => T, dataSource: DataSource) {
     super(entity, dataSource.createEntityManager());
   }
 
@@ -39,7 +32,11 @@ export class BaseRepository<T extends ObjectLiteral> extends Repository<T> {
     if (Array.isArray(where)) {
       return where.map((entry) => this.stripUndefinedWhere(entry)) as W;
     }
-    if (where instanceof FindOperator || where === null || typeof where !== 'object') {
+    if (
+      where instanceof FindOperator ||
+      where === null ||
+      typeof where !== 'object'
+    ) {
       return where;
     }
     const cleaned = Object.fromEntries(
@@ -57,7 +54,9 @@ export class BaseRepository<T extends ObjectLiteral> extends Repository<T> {
   ): Promise<PageDto<T>> {
     const [items, totalItems] = await this.findAndCount({
       ...options,
-      where: options.where ? this.stripUndefinedWhere(options.where) : undefined,
+      where: options.where
+        ? this.stripUndefinedWhere(options.where)
+        : undefined,
       skip: pageOptions.skip,
       take: pageOptions.pageSize,
     });

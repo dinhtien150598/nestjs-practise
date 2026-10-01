@@ -1,5 +1,10 @@
 import { Controller, Get, Inject, UseInterceptors } from '@nestjs/common';
-import { CacheInterceptor, CacheKey, CacheTTL, CACHE_MANAGER } from '@nestjs/cache-manager';
+import {
+  CacheInterceptor,
+  CacheKey,
+  CacheTTL,
+  CACHE_MANAGER,
+} from '@nestjs/cache-manager';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Cache } from 'cache-manager';
 import { pipelineSleep } from './pipeline-sleep.js';

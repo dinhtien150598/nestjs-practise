@@ -21,12 +21,14 @@ export class GithubClient {
 
   async getRepo(fullName: string): Promise<GithubRepo> {
     const { data } = await firstValueFrom(
-      this.http.get<GithubRepo>(`https://api.github.com/repos/${fullName}`).pipe(
-        rxTimeout(5_000),
-        catchError((error: unknown) => {
-          throw this.toUnavailable(error, fullName);
-        }),
-      ),
+      this.http
+        .get<GithubRepo>(`https://api.github.com/repos/${fullName}`)
+        .pipe(
+          rxTimeout(5_000),
+          catchError((error: unknown) => {
+            throw this.toUnavailable(error, fullName);
+          }),
+        ),
     );
     return data;
   }
@@ -38,9 +40,8 @@ export class GithubClient {
         : (error as TimeoutError)?.name === 'TimeoutError'
           ? 'timeout'
           : 'unreachable';
-    return new ServiceUnavailableException(
-      `GitHub ${target} ${reason}`,
-      { errorCode: 'UPSTREAM_UNAVAILABLE' } as never,
-    );
+    return new ServiceUnavailableException(`GitHub ${target} ${reason}`, {
+      errorCode: 'UPSTREAM_UNAVAILABLE',
+    } as never);
   }
 }

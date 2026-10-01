@@ -1,6 +1,11 @@
 import { Module } from '@nestjs/common';
 import { getRepositoryToken, TypeOrmModule } from '@nestjs/typeorm';
-import { CommentEntity, CommentRepository, PostEntity, PostRepository } from '@app/database';
+import {
+  CommentEntity,
+  CommentRepository,
+  PostEntity,
+  PostRepository,
+} from '@app/database';
 import { CommentsController } from './comments.controller.js';
 import { CommentsService } from './comments.service.js';
 

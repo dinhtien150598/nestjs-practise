@@ -26,9 +26,10 @@ export interface Envelope<T> {
  * and WebSocket surfaces should keep their own response shapes.
  */
 @Injectable()
-export class TransformInterceptor<T>
-  implements NestInterceptor<T, Envelope<T>>
-{
+export class TransformInterceptor<T> implements NestInterceptor<
+  T,
+  Envelope<T>
+> {
   intercept(
     context: ExecutionContext,
     next: CallHandler<T>,

@@ -20,7 +20,8 @@ async function seed(): Promise<void> {
   const prisma = new PrismaClient({
     adapter: new PrismaPg({
       connectionString:
-        process.env.DATABASE_URL ?? 'postgresql://nest:nest@localhost:5432/nestpractise',
+        process.env.DATABASE_URL ??
+        'postgresql://nest:nest@localhost:5432/nestpractise',
     }),
   });
 
@@ -31,7 +32,10 @@ async function seed(): Promise<void> {
   await prisma.category.deleteMany();
 
   const slug = (value: string): string =>
-    value.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-').replaceAll(/^-+|-+$/g, '');
+    value
+      .toLowerCase()
+      .replaceAll(/[^a-z0-9]+/g, '-')
+      .replaceAll(/^-+|-+$/g, '');
 
   let productCount = 0;
   for (const parentSpec of CATEGORY_TREE) {
@@ -40,7 +44,11 @@ async function seed(): Promise<void> {
     });
     for (const childName of parentSpec.children) {
       const child = await prisma.category.create({
-        data: { name: childName, slug: slug(`${parentSpec.name}-${childName}`), parentId: parent.id },
+        data: {
+          name: childName,
+          slug: slug(`${parentSpec.name}-${childName}`),
+          parentId: parent.id,
+        },
       });
       for (let i = 0; i < PRODUCTS_PER_LEAF; i++) {
         const name = `${childName} ${faker.commerce.productName()}`;
@@ -58,7 +66,9 @@ async function seed(): Promise<void> {
     }
   }
 
-  const products = await prisma.product.findMany({ select: { id: true, priceCents: true } });
+  const products = await prisma.product.findMany({
+    select: { id: true, priceCents: true },
+  });
   const orderCount = 8;
   for (let i = 0; i < orderCount; i++) {
     const lineCount = faker.number.int({ min: 1, max: 3 });
@@ -72,8 +82,15 @@ async function seed(): Promise<void> {
     await prisma.order.create({
       data: {
         userId: faker.string.uuid(),
-        status: faker.helpers.arrayElement(['PENDING', 'PAID', 'SHIPPED'] as const),
-        totalCents: lines.reduce((sum, line) => sum + line.unitPriceCents * line.quantity, 0),
+        status: faker.helpers.arrayElement([
+          'PENDING',
+          'PAID',
+          'SHIPPED',
+        ] as const),
+        totalCents: lines.reduce(
+          (sum, line) => sum + line.unitPriceCents * line.quantity,
+          0,
+        ),
         items: { create: lines },
       },
     });

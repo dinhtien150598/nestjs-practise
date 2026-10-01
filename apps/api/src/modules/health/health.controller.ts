@@ -1,10 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { IsPublic } from '@app/common';
-import {
-  HealthCheck,
-  HealthCheckService,
-} from '@nestjs/terminus';
+import { HealthCheck, HealthCheckService } from '@nestjs/terminus';
 import {
   DemoStateIndicators,
   PrismaHealthIndicator,
@@ -27,7 +24,9 @@ export class HealthController {
   @Get()
   @HealthCheck()
   @ApiOperation({ summary: 'Liveness/readiness of every backing service' })
-  @ApiOkResponse({ description: 'Aggregated health (200 up / 200 degraded / 503 down)' })
+  @ApiOkResponse({
+    description: 'Aggregated health (200 up / 200 degraded / 503 down)',
+  })
   check() {
     return this.health.check([
       () => this.typeorm.isHealthy(),

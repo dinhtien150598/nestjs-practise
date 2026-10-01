@@ -31,7 +31,9 @@ import { DataLoaderRegistryProvider } from './data-loader.registry.js';
       // BlogGraphqlModule is not visible to this factory).
       imports: [UsersModule],
       inject: [getRepositoryToken(UserEntity)],
-      useFactory: (usersRepository: import('@app/database').UserRepository) => ({
+      useFactory: (
+        usersRepository: import('@app/database').UserRepository,
+      ) => ({
         autoSchemaFile: true,
         sortSchema: true,
         subscriptions: { 'graphql-ws': true },

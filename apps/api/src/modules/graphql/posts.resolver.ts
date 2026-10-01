@@ -33,11 +33,15 @@ export class PostsResolver {
 
   @IsPublic()
   @Query(() => [PostObject], { name: 'posts' })
-  async posts(@Args('status', { nullable: true, type: () => String }) status?: string) {
+  async posts(
+    @Args('status', { nullable: true, type: () => String }) status?: string,
+  ) {
     const page = await this.postsService.findPage(
       Object.assign(new PageOptionsDto(), { page: 1, pageSize: 20 }),
       {
-        status: (['draft', 'published', 'archived'] as const).includes(status as PostStatus)
+        status: (['draft', 'published', 'archived'] as const).includes(
+          status as PostStatus,
+        )
           ? (status as PostStatus)
           : undefined,
       },
@@ -85,4 +89,3 @@ export class PostsResolver {
     return this.pubSub.asyncIterator(POST_CREATED);
   }
 }
-

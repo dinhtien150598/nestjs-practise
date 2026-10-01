@@ -1,7 +1,12 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { PageDto, type PageOptionsDto } from '@app/common';
-import { CommentEntity, CommentRepository, PostEntity, PostRepository } from '@app/database';
+import {
+  CommentEntity,
+  CommentRepository,
+  PostEntity,
+  PostRepository,
+} from '@app/database';
 
 @Injectable()
 export class CommentsService {
@@ -26,7 +31,11 @@ export class CommentsService {
     });
   }
 
-  async create(postId: string, authorId: string, body: string): Promise<CommentEntity> {
+  async create(
+    postId: string,
+    authorId: string,
+    body: string,
+  ): Promise<CommentEntity> {
     await this.ensurePostExists(postId);
     const comment = this.commentsRepository.create({
       body,

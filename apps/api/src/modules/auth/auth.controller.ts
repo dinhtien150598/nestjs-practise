@@ -9,7 +9,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import { AuthGuard } from '@nestjs/passport';
 import { CurrentUser, IsPublic, type AuthenticatedUser } from '@app/common';
 import type { UserEntity } from '@app/database';
@@ -46,7 +51,9 @@ export class AuthController {
   @Post('refresh')
   @IsPublic()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Rotate refresh token -> new pair (old jti revoked)' })
+  @ApiOperation({
+    summary: 'Rotate refresh token -> new pair (old jti revoked)',
+  })
   async refresh(@Body() dto: RefreshDto): Promise<TokenPairDto> {
     const tokens = await this.authService.rotate(dto.refreshToken);
     return { ...tokens, tokenType: 'Bearer' };
@@ -62,7 +69,9 @@ export class AuthController {
 
   @Get('me')
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Echoes the authenticated user (@CurrentUser demo)' })
+  @ApiOperation({
+    summary: 'Echoes the authenticated user (@CurrentUser demo)',
+  })
   me(@CurrentUser() user: AuthenticatedUser): AuthenticatedUser {
     return user;
   }

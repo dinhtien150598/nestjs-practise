@@ -11,14 +11,19 @@ import { NotificationServiceModule } from './notification-service.module.js';
  * (at-least-once delivery).
  */
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create<NestExpressApplication>(NotificationServiceModule, {
-    bufferLogs: true,
-  });
+  const app = await NestFactory.create<NestExpressApplication>(
+    NotificationServiceModule,
+    {
+      bufferLogs: true,
+    },
+  );
   app.enableShutdownHooks();
 
   const configService = app.get(ConfigService);
   const port = Number(configService.get('NOTIFICATION_HTTP_PORT', 3001));
-  const rabbitmqUrl = configService.get<string>('RABBITMQ_URL') ?? 'amqp://nest:nest@localhost:5672';
+  const rabbitmqUrl =
+    configService.get<string>('RABBITMQ_URL') ??
+    'amqp://nest:nest@localhost:5672';
 
   app.connectMicroservice<MicroserviceOptions>(
     {
@@ -45,7 +50,9 @@ async function bootstrap(): Promise<void> {
       options: {
         client: {
           clientId: 'notification-consumer',
-          brokers: (configService.get<string>('KAFKA_BROKERS') ?? 'localhost:9092').split(','),
+          brokers: (
+            configService.get<string>('KAFKA_BROKERS') ?? 'localhost:9092'
+          ).split(','),
         },
         consumer: { groupId: 'notification-consumers' },
         subscribeFromBeginning: false,

@@ -50,11 +50,15 @@ export class PostsService {
     if (dto.content !== undefined) post.content = dto.content;
     if (dto.status !== undefined) {
       post.status = dto.status as PostStatus;
-      post.publishedAt = dto.status === 'published' ? (post.publishedAt ?? new Date()) : null;
+      post.publishedAt =
+        dto.status === 'published' ? (post.publishedAt ?? new Date()) : null;
     }
     if (dto.tagNames !== undefined) {
       await this.postsRepository.replaceTags(post.id, dto.tagNames);
-      return this.postsRepository.findOneStrict({ id: post.id }, { relations: { author: true, tags: true } });
+      return this.postsRepository.findOneStrict(
+        { id: post.id },
+        { relations: { author: true, tags: true } },
+      );
     }
     return this.postsRepository.save(post);
   }

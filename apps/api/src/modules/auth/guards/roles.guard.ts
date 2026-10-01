@@ -30,15 +30,15 @@ export class RolesGuard implements CanActivate {
 
     const allowed = required.some((role) => user.roles.includes(role));
     if (!allowed) {
-      throw new ForbiddenException(
-        `Requires one of: ${required.join(', ')}`,
-      );
+      throw new ForbiddenException(`Requires one of: ${required.join(', ')}`);
     }
     return true;
   }
 
   /** Same GraphQL caveat as JwtAuthGuard — switchToHttp is empty under Apollo. */
-  private getRequest(context: ExecutionContext): Request & { user?: AuthenticatedUser } {
+  private getRequest(
+    context: ExecutionContext,
+  ): Request & { user?: AuthenticatedUser } {
     if (context.getType<'graphql'>() === 'graphql') {
       return GqlExecutionContext.create(context).getContext().req;
     }

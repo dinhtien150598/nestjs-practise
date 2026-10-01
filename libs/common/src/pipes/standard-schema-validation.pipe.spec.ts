@@ -13,14 +13,17 @@ describe('StandardSchemaValidationPipe', () => {
   const pipe = new StandardSchemaValidationPipe(gadgetSchema);
 
   it('parses and coerces through the ~standard interface', async () => {
-    const result = await pipe.transform({ name: 'Gizmo', quantity: '5' }, {} as never);
+    const result = await pipe.transform(
+      { name: 'Gizmo', quantity: '5' },
+      {} as never,
+    );
     expect(result).toEqual({ name: 'Gizmo', quantity: 5 });
   });
 
   it('throws BadRequestException with structured issues', async () => {
-    await expect(pipe.transform({ name: 'G', quantity: 0 }, {} as never)).rejects.toThrow(
-      BadRequestException,
-    );
+    await expect(
+      pipe.transform({ name: 'G', quantity: 0 }, {} as never),
+    ).rejects.toThrow(BadRequestException);
   });
 
   it('passes through null/undefined untouched', async () => {

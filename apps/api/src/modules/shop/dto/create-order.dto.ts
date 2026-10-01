@@ -24,7 +24,10 @@ export class OrderItemDto {
 }
 
 export class CreateOrderDto {
-  @ApiProperty({ format: 'uuid', description: 'Buyer id (blog domain user for demo)' })
+  @ApiProperty({
+    format: 'uuid',
+    description: 'Buyer id (blog domain user for demo)',
+  })
   @IsUUID()
   userId!: string;
 

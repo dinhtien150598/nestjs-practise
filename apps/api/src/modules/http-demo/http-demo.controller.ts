@@ -10,7 +10,9 @@ export class HttpDemoController {
   constructor(private readonly github: GithubClient) {}
 
   @Get('repo/:owner/:name')
-  @ApiOperation({ summary: 'Outbound HTTP via @nestjs/axios (timeout + error mapping)' })
+  @ApiOperation({
+    summary: 'Outbound HTTP via @nestjs/axios (timeout + error mapping)',
+  })
   repo(@Param('owner') owner: string, @Param('name') name: string) {
     return this.github.getRepo(`${owner}/${name}`);
   }

@@ -28,6 +28,11 @@ export class UserEntity extends BaseEntity {
   @Column({ name: 'display_name', type: 'varchar', length: 120 })
   displayName!: string;
 
-  @Column({ type: 'varchar', length: 20, array: true, default: () => "'{user}'" })
+  @Column({
+    type: 'varchar',
+    length: 20,
+    array: true,
+    default: () => "'{user}'",
+  })
   roles!: UserRole[];
 }

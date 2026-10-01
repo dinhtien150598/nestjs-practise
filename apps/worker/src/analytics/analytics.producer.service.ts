@@ -25,7 +25,9 @@ export class AnalyticsProducer {
     // Same gotcha as RMQ emit: cold Observable — subscription publishes.
     this.kafka.emit(EVENTS.ANALYTICS_PAGE_VIEW, payload).subscribe({
       error: (error: unknown) =>
-        this.logger.error(`kafka emit failed: ${error instanceof Error ? error.message : String(error)}`),
+        this.logger.error(
+          `kafka emit failed: ${error instanceof Error ? error.message : String(error)}`,
+        ),
     });
     this.logger.log(`kafka -> ${EVENTS.ANALYTICS_PAGE_VIEW} ${payload.page}`);
   }

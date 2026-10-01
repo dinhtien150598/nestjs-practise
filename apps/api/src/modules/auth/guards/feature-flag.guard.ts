@@ -22,7 +22,10 @@ export const FeatureFlag = Reflector.createDecorator<string>();
  */
 @Injectable()
 export class FeatureFlagGuard implements CanActivate {
-  constructor(private readonly reflector: Reflector, private readonly configService: ConfigService) {}
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly configService: ConfigService,
+  ) {}
 
   canActivate(context: ExecutionContext): boolean {
     const flagName =
@@ -31,7 +34,9 @@ export class FeatureFlagGuard implements CanActivate {
     if (!flagName) return true;
 
     const features = this.configService.get('app', { infer: true })?.features;
-    const enabled = (features as Record<string, boolean | undefined> | undefined)?.[flagName];
+    const enabled = (
+      features as Record<string, boolean | undefined> | undefined
+    )?.[flagName];
     if (!enabled) {
       throw new ForbiddenException(`Feature "${flagName}" is disabled`);
     }

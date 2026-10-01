@@ -20,9 +20,10 @@ export class SchedulePostNotificationCommand {
  */
 @Injectable()
 @CommandHandler(SchedulePostNotificationCommand)
-export class SchedulePostNotificationHandler
-  implements ICommandHandler<SchedulePostNotificationCommand, void>
-{
+export class SchedulePostNotificationHandler implements ICommandHandler<
+  SchedulePostNotificationCommand,
+  void
+> {
   private readonly logger = new Logger(SchedulePostNotificationHandler.name);
 
   constructor(
@@ -42,13 +43,20 @@ export class SchedulePostNotificationHandler
         subject: `New post: ${payload.title}`,
         body: `A new post was just published: /blog/${payload.slug}`,
       },
-      { attempts: 3, backoff: { type: 'exponential', delay: 2_000 }, removeOnComplete: 50 },
+      {
+        attempts: 3,
+        backoff: { type: 'exponential', delay: 2_000 },
+        removeOnComplete: 50,
+      },
     );
     this.logger.log(`email job queued: ${String(job.id)}`);
 
     // CLASSIC GOTCHA: `emit()` returns a cold Observable — without a
     // subscription NOTHING is published. Always subscribe (and log failures).
-    const publish: Observable<void> = this.rmq.emit(EVENTS.POST_CREATED, payload);
+    const publish: Observable<void> = this.rmq.emit(
+      EVENTS.POST_CREATED,
+      payload,
+    );
     publish
       .pipe(
         catchError((error: unknown) => {
@@ -59,6 +67,8 @@ export class SchedulePostNotificationHandler
         }),
       )
       .subscribe();
-    this.logger.log(`emitted ${EVENTS.POST_CREATED} for "${payload.slug}" over RMQ`);
+    this.logger.log(
+      `emitted ${EVENTS.POST_CREATED} for "${payload.slug}" over RMQ`,
+    );
   }
 }

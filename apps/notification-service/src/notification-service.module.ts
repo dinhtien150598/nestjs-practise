@@ -14,7 +14,9 @@ import { NotificationsSseController } from './sse/notifications-sse.controller.j
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret: config.get<string>('JWT_ACCESS_SECRET') ?? 'dev-access-secret-change-me',
+        secret:
+          config.get<string>('JWT_ACCESS_SECRET') ??
+          'dev-access-secret-change-me',
       }),
     }),
   ],

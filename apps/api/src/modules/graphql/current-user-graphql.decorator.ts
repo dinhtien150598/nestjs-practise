@@ -7,10 +7,15 @@ import type { AuthenticatedUser } from '@app/common';
  * on `context.req.user` (global guards run for resolvers too).
  */
 export const CurrentUserGraphql = createParamDecorator(
-  (_data: unknown, context: ExecutionContext): AuthenticatedUser | undefined => {
+  (
+    _data: unknown,
+    context: ExecutionContext,
+  ): AuthenticatedUser | undefined => {
     if (context.getType<'graphql'>() === 'graphql') {
-      return context.getArgByIndex(2)?.req?.user as AuthenticatedUser | undefined;
+      return context.getArgByIndex(2)?.req?.user as
+        AuthenticatedUser | undefined;
     }
-    return context.switchToHttp().getRequest().user as AuthenticatedUser | undefined;
+    return context.switchToHttp().getRequest().user as
+      AuthenticatedUser | undefined;
   },
 );

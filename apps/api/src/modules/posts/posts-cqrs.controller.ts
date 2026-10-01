@@ -1,6 +1,12 @@
 import { Body, Controller, Get, Post, Query } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBearerAuth, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import { CurrentUser, IsPublic, PageDto, PageOptionsDto } from '@app/common';
 import type { PostEntity, PostStatus, UserEntity } from '@app/database';
 import { CreatePostDto } from './dto/create-post.dto.js';
@@ -30,7 +36,9 @@ export class PostsCqrsController {
   ): Promise<PageDto<PostEntity>> {
     return this.queryBus.execute(
       new GetPostsQuery(pageOptions, {
-        status: (['draft', 'published', 'archived'] as const).includes(status as PostStatus)
+        status: (['draft', 'published', 'archived'] as const).includes(
+          status as PostStatus,
+        )
           ? (status as PostStatus)
           : undefined,
       }),
@@ -39,7 +47,10 @@ export class PostsCqrsController {
 
   @Post()
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'CreatePostCommand through the CommandBus (publishes PostCreatedEvent)' })
+  @ApiOperation({
+    summary:
+      'CreatePostCommand through the CommandBus (publishes PostCreatedEvent)',
+  })
   @ApiCreatedResponse({ description: 'Created post (write side + events)' })
   create(
     @Body() dto: CreatePostDto,

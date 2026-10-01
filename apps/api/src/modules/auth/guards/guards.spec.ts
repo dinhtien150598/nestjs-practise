@@ -15,7 +15,8 @@ function httpContext(opts: {
   const request = { user: opts.user };
   const handler = {};
   if (opts.handlerIsPublic) Reflect.defineMetadata(IsPublic.KEY, true, handler);
-  if (opts.requiredRoles) Reflect.defineMetadata(Roles.KEY, opts.requiredRoles, handler);
+  if (opts.requiredRoles)
+    Reflect.defineMetadata(Roles.KEY, opts.requiredRoles, handler);
   return {
     getType: () => 'http',
     switchToHttp: () => ({ getRequest: () => request }),
@@ -55,7 +56,11 @@ describe('RolesGuard', () => {
   });
 
   it('allows routes without @Roles metadata', () => {
-    expect(guard.canActivate(httpContext({ user: { id: 'u', email: 'e', roles: [] } }))).toBe(true);
+    expect(
+      guard.canActivate(
+        httpContext({ user: { id: 'u', email: 'e', roles: [] } }),
+      ),
+    ).toBe(true);
   });
 
   it('allows users with a required role', () => {
@@ -75,6 +80,8 @@ describe('RolesGuard', () => {
   });
 
   it('rejects unauthenticated requests on role-protected routes', () => {
-    expect(guard.canActivate(httpContext({ requiredRoles: ['admin'] }))).toBe(false);
+    expect(guard.canActivate(httpContext({ requiredRoles: ['admin'] }))).toBe(
+      false,
+    );
   });
 });

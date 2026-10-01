@@ -11,7 +11,9 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 export function setupSwagger(app: INestApplication): void {
   const config = new DocumentBuilder()
     .setTitle('NestJsPractise API')
-    .setDescription('NestJS 12 learning reference — every framework feature, live.')
+    .setDescription(
+      'NestJS 12 learning reference — every framework feature, live.',
+    )
     .setVersion('0.1.0')
     .addBearerAuth(
       { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },

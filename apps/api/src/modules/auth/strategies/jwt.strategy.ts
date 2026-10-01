@@ -21,7 +21,9 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: config.get('jwt', { infer: true })?.accessSecret ?? 'dev-access-secret-change-me',
+      secretOrKey:
+        config.get('jwt', { infer: true })?.accessSecret ??
+        'dev-access-secret-change-me',
     });
   }
 

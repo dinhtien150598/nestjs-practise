@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable, type ArgumentMetadata, type PipeTransform } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  type ArgumentMetadata,
+  type PipeTransform,
+} from '@nestjs/common';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 
 /** Extracts a schema's output type per the Standard Schema spec generics. */
@@ -20,9 +25,9 @@ export type StandardSchemaOutput<Schema extends StandardSchemaV1> =
  *   create(@Body(new StandardSchemaValidationPipe(createGadgetSchema)) dto: CreateGadget) {}
  */
 @Injectable()
-export class StandardSchemaValidationPipe<Schema extends StandardSchemaV1>
-  implements PipeTransform
-{
+export class StandardSchemaValidationPipe<
+  Schema extends StandardSchemaV1,
+> implements PipeTransform {
   constructor(private readonly schema: Schema) {}
 
   async transform(

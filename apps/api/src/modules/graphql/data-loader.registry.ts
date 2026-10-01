@@ -25,7 +25,12 @@ export function createDataLoaderRegistry(
         return ids.map((id) => {
           const user = byId.get(id);
           return user
-            ? { id: user.id, email: user.email, roles: user.roles, displayName: user.displayName }
+            ? {
+                id: user.id,
+                email: user.email,
+                roles: user.roles,
+                displayName: user.displayName,
+              }
             : null;
         });
       },

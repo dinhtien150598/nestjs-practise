@@ -11,7 +11,15 @@ import { extname, join } from 'node:path';
 
 /** uploads/ lives at the repo root (gitignored). */
 export const UPLOAD_DIR = join(import.meta.dirname, '../../../../uploads');
-const ALLOWED_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.gif', '.pdf', '.txt', '.md'];
+const ALLOWED_EXTENSIONS = [
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.gif',
+  '.pdf',
+  '.txt',
+  '.md',
+];
 const MAX_SIZE_BYTES = 5 * 1024 * 1024;
 
 export interface StoredFile {
@@ -58,15 +66,20 @@ export class MediaService {
       throw new BadRequestException('Invalid filename');
     }
     const path = join(this.uploadsRoot, filename);
-    if (!existsSync(path)) throw new NotFoundException(`File ${filename} not found`);
+    if (!existsSync(path))
+      throw new NotFoundException(`File ${filename} not found`);
 
     const ext = extname(filename).toLowerCase();
     const mimeType =
-      ext === '.png' ? 'image/png'
-      : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg'
-      : ext === '.gif' ? 'image/gif'
-      : ext === '.pdf' ? 'application/pdf'
-      : 'text/plain';
+      ext === '.png'
+        ? 'image/png'
+        : ext === '.jpg' || ext === '.jpeg'
+          ? 'image/jpeg'
+          : ext === '.gif'
+            ? 'image/gif'
+            : ext === '.pdf'
+              ? 'application/pdf'
+              : 'text/plain';
     return {
       stream: new StreamableFile(createReadStream(path), {
         disposition: `attachment; filename="${filename}"`,

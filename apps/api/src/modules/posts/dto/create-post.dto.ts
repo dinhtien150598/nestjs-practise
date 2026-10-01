@@ -26,7 +26,10 @@ export class CreatePostDto {
   @MinLength(10)
   content!: string;
 
-  @ApiPropertyOptional({ enum: ['draft', 'published', 'archived'], default: 'draft' })
+  @ApiPropertyOptional({
+    enum: ['draft', 'published', 'archived'],
+    default: 'draft',
+  })
   @IsIn(['draft', 'published', 'archived'])
   @IsOptional()
   status?: 'draft' | 'published' | 'archived';
@@ -40,7 +43,10 @@ export class CreatePostDto {
   @IsOptional()
   authorId?: string;
 
-  @ApiPropertyOptional({ type: [String], description: 'Tags created on the fly' })
+  @ApiPropertyOptional({
+    type: [String],
+    description: 'Tags created on the fly',
+  })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()

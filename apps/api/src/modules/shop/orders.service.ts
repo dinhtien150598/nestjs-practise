@@ -16,12 +16,18 @@ export class OrdersService {
     try {
       return await this.orderRepository.createWithItems({
         userId: dto.userId,
-        items: dto.items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
+        items: dto.items.map((item) => ({
+          productId: item.productId,
+          quantity: item.quantity,
+        })),
       });
     } catch (error) {
       // The repository tx throws plain errors for unknown products — map the
       // first missing one to a typed 404.
-      const match = error instanceof Error ? error.message.match(/Product (\S+) not found/) : null;
+      const match =
+        error instanceof Error
+          ? error.message.match(/Product (\S+) not found/)
+          : null;
       if (match) throw new NotFoundException(`Product ${match[1]} not found`);
       throw error;
     }

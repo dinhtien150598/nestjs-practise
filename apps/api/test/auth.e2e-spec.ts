@@ -46,7 +46,10 @@ describe('Auth (e2e)', () => {
       .get('/auth/me')
       .set('Authorization', `Bearer ${accessToken}`)
       .expect(200);
-    expect(me.body).toMatchObject({ email: 'admin@nest.local', roles: expect.any(Array) });
+    expect(me.body).toMatchObject({
+      email: 'admin@nest.local',
+      roles: expect.any(Array),
+    });
 
     const rotated = await request(server())
       .post('/auth/refresh')

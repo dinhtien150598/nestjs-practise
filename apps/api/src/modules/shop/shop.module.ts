@@ -11,6 +11,11 @@ import { ProductsService } from './products.service.js';
  */
 @Module({
   controllers: [ProductsController, OrdersController],
-  providers: [ProductsService, OrdersService, ProductRepository, OrderRepository],
+  providers: [
+    ProductsService,
+    OrdersService,
+    ProductRepository,
+    OrderRepository,
+  ],
 })
 export class ShopModule {}

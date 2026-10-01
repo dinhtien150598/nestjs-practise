@@ -17,6 +17,8 @@ export class TickListener {
 
   @OnEvent('**')
   onAny(event: unknown): void {
-    this.logger.debug(`event seen by wildcard listener: ${JSON.stringify(event)?.slice(0, 80)}`);
+    this.logger.debug(
+      `event seen by wildcard listener: ${JSON.stringify(event)?.slice(0, 80)}`,
+    );
   }
 }

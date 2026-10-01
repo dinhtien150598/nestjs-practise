@@ -20,11 +20,16 @@ export interface EmailJob {
  */
 @Processor('email', { concurrency: 2 })
 @Injectable()
-export class EmailProcessor extends WorkerHost implements OnApplicationShutdown {
+export class EmailProcessor
+  extends WorkerHost
+  implements OnApplicationShutdown
+{
   private readonly logger = new Logger(EmailProcessor.name);
 
   async process(job: Job<EmailJob>): Promise<{ delivered: boolean }> {
-    this.logger.log(`processing email job ${job.id} (attempt ${job.attemptsMade + 1}) -> ${job.data.to}`);
+    this.logger.log(
+      `processing email job ${job.id} (attempt ${job.attemptsMade + 1}) -> ${job.data.to}`,
+    );
 
     const transporter = createTransport({
       host: 'localhost',

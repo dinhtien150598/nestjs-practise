@@ -1,17 +1,26 @@
 import { Injectable } from '@nestjs/common';
 import type { PageOptionsDto } from '@app/common';
 import type { Prisma, Product } from '../../generated/prisma/client.js';
-import { BasePrismaRepository, type PagedDelegate } from '../base-prisma.repository.js';
+import {
+  BasePrismaRepository,
+  type PagedDelegate,
+} from '../base-prisma.repository.js';
 import { PrismaService } from '../prisma.service.js';
 
 @Injectable()
-export class ProductRepository extends BasePrismaRepository<Product, Prisma.ProductWhereInput> {
+export class ProductRepository extends BasePrismaRepository<
+  Product,
+  Prisma.ProductWhereInput
+> {
   constructor(prisma: PrismaService) {
     super(prisma);
   }
 
   protected get delegate(): PagedDelegate<Product, Prisma.ProductWhereInput> {
-    return this.prisma.product as unknown as PagedDelegate<Product, Prisma.ProductWhereInput>;
+    return this.prisma.product as unknown as PagedDelegate<
+      Product,
+      Prisma.ProductWhereInput
+    >;
   }
 
   findBySku(sku: string): Promise<Product | null> {
@@ -44,6 +53,9 @@ export class ProductRepository extends BasePrismaRepository<Product, Prisma.Prod
   }
 
   async softDelete(id: string): Promise<void> {
-    await this.prisma.product.update({ where: { id }, data: { deletedAt: new Date() } });
+    await this.prisma.product.update({
+      where: { id },
+      data: { deletedAt: new Date() },
+    });
   }
 }

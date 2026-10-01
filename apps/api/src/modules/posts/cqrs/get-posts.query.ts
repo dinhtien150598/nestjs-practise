@@ -14,7 +14,10 @@ export class GetPostsQuery {
 
 @Injectable()
 @QueryHandler(GetPostsQuery)
-export class GetPostsHandler implements IQueryHandler<GetPostsQuery, PageDto<PostEntity>> {
+export class GetPostsHandler implements IQueryHandler<
+  GetPostsQuery,
+  PageDto<PostEntity>
+> {
   constructor(private readonly postsService: PostsService) {}
 
   execute(query: GetPostsQuery): Promise<PageDto<PostEntity>> {

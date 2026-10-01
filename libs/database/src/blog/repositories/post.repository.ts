@@ -24,21 +24,21 @@ export class PostRepository extends BaseRepository<PostEntity> {
     pageOptions: PageOptionsDto,
     filters: { authorId?: string; status?: PostStatus; tagIds?: string[] },
   ): Promise<PageDto<PostEntity>> {
-    return this.findPage(
-      pageOptions,
-      {
-        where: {
-          authorId: filters.authorId,
-          status: filters.status,
-          tags: { id: filters.tagIds ? In(filters.tagIds) : undefined },
-        },
-        relations: { author: true, tags: true },
-        order: { createdAt: 'DESC' },
+    return this.findPage(pageOptions, {
+      where: {
+        authorId: filters.authorId,
+        status: filters.status,
+        tags: { id: filters.tagIds ? In(filters.tagIds) : undefined },
       },
-    );
+      relations: { author: true, tags: true },
+      order: { createdAt: 'DESC' },
+    });
   }
 
-  searchByTitle(term: string, pageOptions: PageOptionsDto): Promise<PageDto<PostEntity>> {
+  searchByTitle(
+    term: string,
+    pageOptions: PageOptionsDto,
+  ): Promise<PageDto<PostEntity>> {
     return this.findPage(pageOptions, {
       where: { title: ILike(`%${term}%`) },
       relations: { author: true },

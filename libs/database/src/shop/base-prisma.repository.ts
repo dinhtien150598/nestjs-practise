@@ -24,7 +24,10 @@ export interface PagedDelegate<T, W> {
  * (paged find, strict single fetch, transactions) so feature services stay
  * ORM-agnostic.
  */
-export abstract class BasePrismaRepository<T extends { id: string }, W extends object> {
+export abstract class BasePrismaRepository<
+  T extends { id: string },
+  W extends object,
+> {
   protected constructor(protected readonly prisma: PrismaService) {}
 
   protected abstract get delegate(): PagedDelegate<T, W>;
@@ -60,7 +63,9 @@ export abstract class BasePrismaRepository<T extends { id: string }, W extends o
   }
 
   /** Interactive transaction — the whole callback runs in one pg tx. */
-  withTransaction<R>(fn: (tx: Prisma.TransactionClient) => Promise<R>): Promise<R> {
+  withTransaction<R>(
+    fn: (tx: Prisma.TransactionClient) => Promise<R>,
+  ): Promise<R> {
     return this.prisma.$transaction(fn);
   }
 }

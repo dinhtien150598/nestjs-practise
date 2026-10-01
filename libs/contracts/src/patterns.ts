@@ -29,5 +29,6 @@ export const EVENTS = {
   ANALYTICS_PAGE_VIEW: 'analytics.page-view',
 } as const;
 
-export type MessagePattern = (typeof MESSAGE_PATTERNS)[keyof typeof MESSAGE_PATTERNS];
+export type MessagePattern =
+  (typeof MESSAGE_PATTERNS)[keyof typeof MESSAGE_PATTERNS];
 export type EventPattern = (typeof EVENTS)[keyof typeof EVENTS];

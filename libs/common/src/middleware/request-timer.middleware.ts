@@ -9,7 +9,11 @@ import type { NextFunction, Request, Response } from 'express';
  * `finish` event — mutating headers there crashes with
  * ERR_HTTP_HEADERS_SENT.
  */
-export function requestTimerMiddleware(req: Request, res: Response, next: NextFunction): void {
+export function requestTimerMiddleware(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void {
   const startedAt = Date.now();
   res.setHeader('X-Request-Started-At', new Date(startedAt).toISOString());
   res.on('finish', () => {

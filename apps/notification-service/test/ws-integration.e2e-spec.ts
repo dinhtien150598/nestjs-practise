@@ -43,7 +43,10 @@ describe('NotificationsGateway (integration)', () => {
 
     // Same invocation the RabbitMQ @EventPattern handler performs.
     const gateway = app.get(NotificationsGateway);
-    gateway.broadcast('postCreated', { postId: 'spec', slug: 'ws-integration' });
+    gateway.broadcast('postCreated', {
+      postId: 'spec',
+      slug: 'ws-integration',
+    });
 
     const payload = await Promise.race([
       received,

@@ -16,7 +16,10 @@ export class PageMetaDto {
   @ApiProperty({ example: true })
   hasNextPage: boolean;
 
-  constructor(pageOptions: { page: number; pageSize: number }, totalItems: number) {
+  constructor(
+    pageOptions: { page: number; pageSize: number },
+    totalItems: number,
+  ) {
     this.page = pageOptions.page;
     this.pageSize = pageOptions.pageSize;
     this.totalItems = totalItems;

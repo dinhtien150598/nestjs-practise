@@ -9,7 +9,8 @@ import type { NextFunction, Request, Response } from 'express';
 @Injectable()
 export class ClassTimingMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction): void {
-    (req as Request & { timingLabel?: string }).timingLabel = `pipeline:${req.method} ${req.path}`;
+    (req as Request & { timingLabel?: string }).timingLabel =
+      `pipeline:${req.method} ${req.path}`;
     res.setHeader('X-Pipeline-Middleware', 'class-based');
     next();
   }

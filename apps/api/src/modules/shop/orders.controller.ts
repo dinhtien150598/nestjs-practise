@@ -1,8 +1,24 @@
-import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
-import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import {
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import { IsPublic, PageOptionsDto } from '@app/common';
 import { CreateOrderDto } from './dto/create-order.dto.js';
-import { FeatureFlag, FeatureFlagGuard } from '../auth/guards/feature-flag.guard.js';
+import {
+  FeatureFlag,
+  FeatureFlagGuard,
+} from '../auth/guards/feature-flag.guard.js';
 import { OrdersService } from './orders.service.js';
 
 @ApiTags('shop')

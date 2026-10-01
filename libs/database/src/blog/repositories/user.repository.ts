@@ -29,7 +29,10 @@ export class UserRepository extends BaseRepository<UserEntity> {
     return this.findOne({ where: { email } });
   }
 
-  search(term: string, pageOptions: PageOptionsDto): Promise<PageDto<UserEntity>> {
+  search(
+    term: string,
+    pageOptions: PageOptionsDto,
+  ): Promise<PageDto<UserEntity>> {
     return this.findPage(pageOptions, {
       where: [
         { email: ILike(`%${term}%`) },

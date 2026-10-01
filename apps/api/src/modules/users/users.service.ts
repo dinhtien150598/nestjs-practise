@@ -40,7 +40,10 @@ export class UsersService {
       email: dto.email,
       displayName: dto.displayName,
       passwordHash: await hash(dto.password),
-      roles: dto.role === 'admin' ? [UserRole.ADMIN, UserRole.USER] : [UserRole.USER],
+      roles:
+        dto.role === 'admin'
+          ? [UserRole.ADMIN, UserRole.USER]
+          : [UserRole.USER],
     });
     return this.usersRepository.save(user);
   }
@@ -48,7 +51,8 @@ export class UsersService {
   async update(id: string, dto: UpdateUserDto): Promise<UserEntity> {
     const user = await this.usersRepository.findOneStrict({ id });
     if (dto.displayName !== undefined) user.displayName = dto.displayName;
-    if (dto.password !== undefined) user.passwordHash = await hash(dto.password);
+    if (dto.password !== undefined)
+      user.passwordHash = await hash(dto.password);
     return this.usersRepository.save(user);
   }
 

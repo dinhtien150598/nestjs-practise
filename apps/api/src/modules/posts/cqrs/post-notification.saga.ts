@@ -19,7 +19,9 @@ export class PostsSagas {
   @Saga()
   postNotification = (events$: Observable<IEvent>): Observable<unknown> =>
     events$.pipe(
-      filter((event): event is PostCreatedEvent => event instanceof PostCreatedEvent),
+      filter(
+        (event): event is PostCreatedEvent => event instanceof PostCreatedEvent,
+      ),
       filter((event) => event.status === 'published'),
       map((event) => new SchedulePostNotificationCommand(event)),
     );

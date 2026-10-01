@@ -40,13 +40,17 @@ export class GatewayController {
   }
 
   @Get('bff/posts/:slug')
-  @ApiOperation({ summary: 'Proxied post lookup (NATS -> api BLOG_POST_FIND_BY_ID)' })
+  @ApiOperation({
+    summary: 'Proxied post lookup (NATS -> api BLOG_POST_FIND_BY_ID)',
+  })
   async post(@Param('slug') slug: string) {
     const result = (await firstValueFrom(
       this.api.send(MESSAGE_PATTERNS.BLOG_POST_FIND_BY_ID, { slug }).pipe(
         rxTimeout(3_000),
         catchError((error: unknown) => {
-          this.logger.error(`BFF post call failed: ${error instanceof Error ? error.message : String(error)}`);
+          this.logger.error(
+            `BFF post call failed: ${error instanceof Error ? error.message : String(error)}`,
+          );
           return of({ error: 'API_UNAVAILABLE' });
         }),
       ),
@@ -54,7 +58,10 @@ export class GatewayController {
 
     if (result['error']) {
       throw new NotFoundException(`Post "${slug}" unreachable`, {
-        errorCode: typeof result['error'] === 'string' ? result['error'] : 'API_UNAVAILABLE',
+        errorCode:
+          typeof result['error'] === 'string'
+            ? result['error']
+            : 'API_UNAVAILABLE',
       } as never);
     }
     return result;

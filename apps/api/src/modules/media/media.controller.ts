@@ -36,7 +36,9 @@ export class MediaController {
   @Post('upload')
   @ApiBearerAuth()
   @ApiConsumes('multipart/form-data')
-  @ApiOperation({ summary: 'Multipart upload (memory storage, size/ext validated)' })
+  @ApiOperation({
+    summary: 'Multipart upload (memory storage, size/ext validated)',
+  })
   @UseInterceptors(
     FileInterceptor('file', {
       storage: memoryStorage(),
@@ -54,7 +56,10 @@ export class MediaController {
   @IsPublic()
   @ApiOperation({ summary: 'Stream a stored file back' })
   @Header('Cache-Control', 'public, max-age=60')
-  download(@Param('filename') filename: string, @Res({ passthrough: true }) response: Response) {
+  download(
+    @Param('filename') filename: string,
+    @Res({ passthrough: true }) response: Response,
+  ) {
     const { stream, mimeType } = this.mediaService.open(filename);
     response.setHeader('Content-Type', mimeType);
     return stream;

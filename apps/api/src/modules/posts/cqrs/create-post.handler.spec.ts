@@ -56,7 +56,9 @@ describe('CreatePostHandler', () => {
     await handler.execute(new CreatePostCommand(dto, AUTHOR_ID));
 
     expect(eventBus.publish).toHaveBeenCalledTimes(1);
-    const event = eventBus.publish.mock.calls[0]![0] as { toPayload(): unknown };
+    const event = eventBus.publish.mock.calls[0]![0] as {
+      toPayload(): unknown;
+    };
     // toPayload() runs the @app/contracts zod schema — a contract break fails here.
     expect(event.toPayload()).toMatchObject({
       postId: POST_ID,

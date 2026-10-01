@@ -59,7 +59,9 @@ export class RedisHealthIndicator {
     return this.healthIndicatorService
       .check(key)
       .attempt(async ({ signal }) => {
-        const url = this.configService.get<string>('redis.url') ?? 'redis://localhost:6379';
+        const url =
+          this.configService.get<string>('redis.url') ??
+          'redis://localhost:6379';
         const client = new Redis(url, {
           lazyConnect: true,
           maxRetriesPerRequest: 1,
@@ -71,7 +73,9 @@ export class RedisHealthIndicator {
           return await Promise.race([
             ping.then((pong) => ({ pong })),
             new Promise<never>((_resolve, reject) =>
-              signal.addEventListener('abort', () => reject(signal.reason), { once: true }),
+              signal.addEventListener('abort', () => reject(signal.reason), {
+                once: true,
+              }),
             ),
           ]);
         } finally {
@@ -84,7 +88,9 @@ export class RedisHealthIndicator {
 
 @Injectable()
 export class DemoStateIndicators {
-  constructor(private readonly healthIndicatorService: HealthIndicatorService) {}
+  constructor(
+    private readonly healthIndicatorService: HealthIndicatorService,
+  ) {}
 
   /** Shows `degraded` (overall still 200) vs `down` (503). */
   isDegraded(key = 'demo-degraded') {

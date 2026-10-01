@@ -5,12 +5,12 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
-  ApiOkResponse,
-  ApiOperation,
-  ApiTags,
-} from '@nestjs/swagger';
-import { IsPublic, LoggingInterceptor, TransformInterceptor } from '@app/common';
+  IsPublic,
+  LoggingInterceptor,
+  TransformInterceptor,
+} from '@app/common';
 import { AppService } from './app.service.js';
 
 /**

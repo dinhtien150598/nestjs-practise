@@ -7,7 +7,12 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import { CurrentUser, IsPublic, PageOptionsDto } from '@app/common';
 import type { CommentEntity, UserEntity } from '@app/database';
 import { CreateCommentDto } from './dto/create-comment.dto.js';

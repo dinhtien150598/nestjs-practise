@@ -21,7 +21,9 @@ export interface AuthenticatedUser {
  */
 export const CurrentUser = createParamDecorator(
   (field: keyof AuthenticatedUser | undefined, ctx: ExecutionContext) => {
-    const request = ctx.switchToHttp().getRequest<{ user?: AuthenticatedUser }>();
+    const request = ctx
+      .switchToHttp()
+      .getRequest<{ user?: AuthenticatedUser }>();
     const user = request.user;
     return field && user ? user[field] : user;
   },

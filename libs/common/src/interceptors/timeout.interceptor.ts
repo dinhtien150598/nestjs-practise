@@ -18,12 +18,17 @@ export const DEFAULT_ROUTE_TIMEOUT_MS = 2_000;
 export class TimeoutInterceptor implements NestInterceptor {
   constructor(private readonly timeoutMs: number = DEFAULT_ROUTE_TIMEOUT_MS) {}
 
-  intercept(_context: ExecutionContext, next: CallHandler): Observable<unknown> {
+  intercept(
+    _context: ExecutionContext,
+    next: CallHandler,
+  ): Observable<unknown> {
     return next.handle().pipe(
       timeout(this.timeoutMs),
       catchError((error: unknown) => {
         if (error instanceof Error && error.name === 'TimeoutError') {
-          return throwError(() => new RequestTimeoutException('Route timed out'));
+          return throwError(
+            () => new RequestTimeoutException('Route timed out'),
+          );
         }
         return throwError(() => error);
       }),

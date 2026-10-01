@@ -1,4 +1,8 @@
-import { Injectable, Logger, type OnApplicationBootstrap } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  type OnApplicationBootstrap,
+} from '@nestjs/common';
 import { Cron, Interval, Timeout } from '@nestjs/schedule';
 import { SchedulerRegistry } from '@nestjs/schedule';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -31,7 +35,10 @@ export class SchedulesService implements OnApplicationBootstrap {
   analyticsTick(): void {
     this.ticks += 1;
     // Self-produced local event — the event-emitter listener demo consumes it.
-    this.events.emit('worker.tick', { ticks: this.ticks, at: new Date().toISOString() });
+    this.events.emit('worker.tick', {
+      ticks: this.ticks,
+      at: new Date().toISOString(),
+    });
   }
 
   @Timeout('boot-banner', 1_500)

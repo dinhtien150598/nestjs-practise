@@ -15,10 +15,14 @@ export class NotificationsSseController {
   constructor(private readonly events: EventEmitter2) {}
 
   @Sse('sse')
-  @ApiOperation({ summary: 'Event stream (heartbeats + postCreated + analytics)' })
+  @ApiOperation({
+    summary: 'Event stream (heartbeats + postCreated + analytics)',
+  })
   stream(): Observable<MessageEvent> {
     const heartbeats = interval(15_000).pipe(
-      map((): MessageEvent => ({ data: { type: 'heartbeat', at: new Date().toISOString() } })),
+      map((): MessageEvent => ({
+        data: { type: 'heartbeat', at: new Date().toISOString() },
+      })),
     );
 
     const bus = new Observable<MessageEvent>((subscriber) => {
