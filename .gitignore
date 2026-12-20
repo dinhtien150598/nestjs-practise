@@ -10,10 +10,16 @@ documentation/
 # prisma generated client (regenerate with `pnpm db:generate`)
 libs/database/src/generated/
 
-# env
+# env & secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*serviceAccount*.json
+client_secret*.json
+token.json
 
 # runtime artifacts
 uploads/

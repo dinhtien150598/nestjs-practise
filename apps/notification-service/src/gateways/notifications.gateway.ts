@@ -29,7 +29,12 @@ interface ClientState {
  */
 @WebSocketGateway({
   namespace: '/notifications',
-  cors: { origin: '*' },
+  cors: {
+    origin: (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean),
+  },
 })
 export class NotificationsGateway
   implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
